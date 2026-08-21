@@ -660,18 +660,21 @@ main .section {
 }
 
 .story-nav-list-btn {
+  padding: 18px 26px;
+  border-radius: 14px;
   background: var(--bg-light, #faf6ef);
   color: var(--primary-dark, #7a5d38);
-  border: 1.5px solid var(--primary-light, #c5a67a);
+  border: 1px solid var(--gray-light, #ede5d8);
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .story-nav-list-btn:hover {
-  background: var(--primary, #9e7b4f);
-  color: #fff;
-  border-color: var(--primary, #9e7b4f);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(158, 123, 79, 0.28);
+  transform: translateY(-3px);
+  border-color: var(--primary-light, #c5a67a);
+  box-shadow: 0 10px 26px rgba(158, 123, 79, 0.18);
 }
 
 .story-nav-list-btn i {
