@@ -4,7 +4,7 @@
  * 슬러그 'story' 페이지에 적용.
  *
  * CPT `doduri_story` 글의 카드 그리드.
- * 카드 = 대표 이미지 + 제목, 클릭 시 외부 블로그(meta `_story_external_url`)로 이동.
+ * 카드 = 대표 이미지 + 제목, 클릭 시 내부 상세 페이지(single-doduri_story.php)로 이동.
  *
  * @package Doduri
  */
@@ -61,42 +61,23 @@ $story_query = new WP_Query(
 					<?php
 					while ( $story_query->have_posts() ) :
 						$story_query->the_post();
-						$external = get_post_meta( get_the_ID(), '_story_external_url', true );
-						$has_link = ! empty( $external );
-						$thumb    = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'story-card-img' ) );
+						$thumb = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'story-card-img' ) );
 						?>
-						<article class="story-card<?php echo $has_link ? ' has-link' : ''; ?>">
-							<?php if ( $has_link ) : ?>
-								<a href="<?php echo esc_url( $external ); ?>" class="story-card-link" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
-									<div class="story-card-media">
-										<?php
-										if ( $thumb ) {
-											echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-										} else {
-											?>
-											<div class="story-card-placeholder"><i class="fas fa-image"></i></div>
-											<?php
-										}
+						<article class="story-card has-link">
+							<a href="<?php the_permalink(); ?>" class="story-card-link" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+								<div class="story-card-media">
+									<?php
+									if ( $thumb ) {
+										echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									} else {
 										?>
-									</div>
-									<h3 class="story-card-title"><?php the_title(); ?></h3>
-								</a>
-							<?php else : ?>
-								<div class="story-card-link">
-									<div class="story-card-media">
+										<div class="story-card-placeholder"><i class="fas fa-image"></i></div>
 										<?php
-										if ( $thumb ) {
-											echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-										} else {
-											?>
-											<div class="story-card-placeholder"><i class="fas fa-image"></i></div>
-											<?php
-										}
-										?>
-									</div>
-									<h3 class="story-card-title"><?php the_title(); ?></h3>
+									}
+									?>
 								</div>
-							<?php endif; ?>
+								<h3 class="story-card-title"><?php the_title(); ?></h3>
+							</a>
 						</article>
 						<?php
 					endwhile;

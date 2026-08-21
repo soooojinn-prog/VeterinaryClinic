@@ -556,3 +556,156 @@ main .section {
     padding: 16px 18px 20px;
   }
 }
+
+/* ===== 병원이야기 상세 페이지 ===== */
+.container-narrow {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.story-single {
+  margin-top: 20px;
+}
+
+.story-single-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.story-single-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark, #2b2520);
+  line-height: 1.4;
+}
+
+.story-single-date {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--gray, #8a8078);
+}
+
+.story-single-media {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-light, #f7f3ee);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.story-single-media a,
+.story-single-media img {
+  display: block;
+}
+
+.story-single-media img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s ease;
+}
+
+.story-single-media a:hover img {
+  transform: scale(1.03);
+}
+
+.story-single-content {
+  margin-top: 32px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--dark, #2b2520);
+}
+
+.story-single-content p {
+  margin-bottom: 18px;
+}
+
+.story-single-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.story-single-cta {
+  margin-top: 34px;
+  text-align: center;
+}
+
+.story-blog-btn i {
+  margin-right: 8px;
+  font-size: 13px;
+}
+
+/* 글 내비게이션 — 좌: 다음 글 / 우: 이전 글 */
+.story-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border, #ece5db);
+}
+
+.story-nav-item a {
+  display: block;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.story-nav-item a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.story-nav-prev {
+  text-align: right;
+}
+
+.story-nav-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary, #e8942a);
+  margin-bottom: 8px;
+}
+
+.story-nav-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark, #2b2520);
+}
+
+.story-single-back {
+  margin-top: 36px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .story-single-title {
+    font-size: 22px;
+  }
+
+  .story-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .story-nav-prev {
+    text-align: left;
+  }
+}

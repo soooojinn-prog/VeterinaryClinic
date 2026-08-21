@@ -2,8 +2,9 @@
 /**
  * CPT — doduri_story (병원이야기 카드 게시글).
  *
- * 각 글은 대표 이미지 + 제목 + 외부 블로그 URL(meta `_story_external_url`) 만 보유.
- * page-story.php 에서 WP_Query 로 카드 그리드 출력. 카드 클릭 시 외부 블로그로 이동.
+ * 각 글은 제목 + 대표 이미지 + (선택)본문 + 외부 블로그 URL(meta `_story_external_url`) 보유.
+ * page-story.php 에서 WP_Query 로 카드 그리드 출력. 카드 클릭 시 내부 상세 페이지(single-doduri_story.php)로 이동.
+ * 상세 페이지에서 대표 이미지/버튼 클릭 시 외부 블로그로 이동.
  *
  * @package Doduri
  */
@@ -32,15 +33,15 @@ function doduri_register_cpt_story() {
 		array(
 			'labels'              => $labels,
 			'public'              => true,
-			'publicly_queryable'  => false,
+			'publicly_queryable'  => true,
 			'show_ui'             => true,
 			'show_in_menu'        => true,
 			'menu_position'       => 5,
 			'menu_icon'           => 'dashicons-format-aside',
 			'has_archive'         => false,
-			'rewrite'             => false,
+			'rewrite'             => array( 'slug' => 'story-view' ),
 			'exclude_from_search' => true,
-			'supports'            => array( 'title', 'thumbnail' ),
+			'supports'            => array( 'title', 'editor', 'thumbnail' ),
 			'show_in_rest'        => false,
 		)
 	);
