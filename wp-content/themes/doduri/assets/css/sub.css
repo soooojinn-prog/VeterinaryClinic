@@ -744,3 +744,64 @@ main .section {
     text-align: left;
   }
 }
+
+/* ===== 병원이야기 목록 페이지네이션 ===== */
+.story-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.story-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--bg-light, #faf6ef);
+  border: 1px solid var(--gray-light, #ede5d8);
+  color: var(--primary-dark, #7a5d38);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.story-pagination a.page-numbers:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-light, #c5a67a);
+  box-shadow: 0 8px 20px rgba(158, 123, 79, 0.18);
+}
+
+.story-pagination .page-numbers.current {
+  background: var(--primary, #9e7b4f);
+  border-color: var(--primary, #9e7b4f);
+  color: #fff;
+}
+
+.story-pagination .page-numbers.dots {
+  background: transparent;
+  border-color: transparent;
+}
+
+.story-pagination .page-numbers i {
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .story-pagination {
+    gap: 6px;
+    margin-top: 36px;
+  }
+
+  .story-pagination .page-numbers {
+    min-width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+}

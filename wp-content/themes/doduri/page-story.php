@@ -3,7 +3,7 @@
  * Template Name: 병원이야기 (community-story)
  * 슬러그 'story' 페이지에 적용.
  *
- * CPT `doduri_story` 글의 카드 그리드.
+ * CPT `doduri_story` 글의 카드 그리드 (12개/페이지, 페이지네이션).
  * 카드 = 대표 이미지 + 제목, 클릭 시 내부 상세 페이지(single-doduri_story.php)로 이동.
  *
  * @package Doduri
@@ -38,6 +38,8 @@ set_query_var(
 );
 get_template_part( 'template-parts/sub-page-header' );
 
+$paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+
 $story_query = new WP_Query(
 	array(
 		'post_type'      => 'doduri_story',
@@ -45,6 +47,7 @@ $story_query = new WP_Query(
 		'post_status'    => 'publish',
 		'orderby'        => 'date',
 		'order'          => 'DESC',
+		'paged'          => $paged,
 	)
 );
 ?>
@@ -84,6 +87,25 @@ $story_query = new WP_Query(
 					wp_reset_postdata();
 					?>
 				</div>
+
+				<?php if ( $story_query->max_num_pages > 1 ) : ?>
+					<nav class="story-pagination" aria-label="<?php esc_attr_e( '병원이야기 페이지', 'doduri' ); ?>">
+						<?php
+						$big = 999999999;
+						echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							array(
+								'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+								'format'    => '?paged=%#%',
+								'current'   => $paged,
+								'total'     => $story_query->max_num_pages,
+								'mid_size'  => 1,
+								'prev_text' => '<i class="fas fa-chevron-left"></i>',
+								'next_text' => '<i class="fas fa-chevron-right"></i>',
+							)
+						);
+						?>
+					</nav>
+				<?php endif; ?>
 			<?php else : ?>
 				<p class="board-empty"><?php esc_html_e( '병원이야기를 준비 중입니다.', 'doduri' ); ?></p>
 			<?php endif; ?>
