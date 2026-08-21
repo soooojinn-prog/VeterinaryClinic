@@ -648,7 +648,7 @@ main .section {
 .story-nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  align-items: stretch;
   gap: 16px;
   margin-top: 50px;
   padding-top: 30px;
@@ -656,10 +656,12 @@ main .section {
 }
 
 .story-nav-list {
-  text-align: center;
+  display: flex;
 }
 
 .story-nav-list-btn {
+  flex: 1;
+  justify-content: center;
   padding: 18px 26px;
   border-radius: 14px;
   background: var(--bg-light, #faf6ef);
@@ -709,7 +711,7 @@ main .section {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  color: var(--primary, #9e7b4f);
+  color: var(--primary-dark, #7a5d38);
   margin-bottom: 8px;
 }
 

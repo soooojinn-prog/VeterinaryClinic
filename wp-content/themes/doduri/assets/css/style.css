@@ -193,8 +193,8 @@ ul { list-style: none; }
 #header.scrolled .logo-sub { color: var(--gray); }
 
 /* Nav */
-/* 데스크톱 메뉴 묶음을 살짝 우측으로 이동(3개 메뉴 내부 간격은 그대로 유지) */
-.nav-desktop { transform: translateX(60px); }
+/* 데스크톱 메뉴 묶음을 우측으로 이동(3개 메뉴 내부 간격은 그대로 유지) */
+.nav-desktop { transform: translateX(120px); }
 .nav-list { display: flex; align-items: center; gap: 4px; }
 .nav-item { position: relative; }
 .nav-item > a {
