@@ -660,7 +660,18 @@ main .section {
 }
 
 .story-nav-list-btn {
+  background: var(--bg-light, #faf6ef);
+  color: var(--primary-dark, #7a5d38);
+  border: 1.5px solid var(--primary-light, #c5a67a);
   white-space: nowrap;
+}
+
+.story-nav-list-btn:hover {
+  background: var(--primary, #9e7b4f);
+  color: #fff;
+  border-color: var(--primary, #9e7b4f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(158, 123, 79, 0.28);
 }
 
 .story-nav-list-btn i {
@@ -670,19 +681,20 @@ main .section {
 
 .story-nav-item a {
   display: block;
-  padding: 18px 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--bg-light, #faf6ef);
+  border: 1px solid var(--gray-light, #ede5d8);
   text-decoration: none;
   color: inherit;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   height: 100%;
 }
 
 .story-nav-item a:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-light, #c5a67a);
+  box-shadow: 0 10px 26px rgba(158, 123, 79, 0.18);
 }
 
 .story-nav-prev {
@@ -692,8 +704,9 @@ main .section {
 .story-nav-label {
   display: block;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--primary, #e8942a);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--primary, #9e7b4f);
   margin-bottom: 8px;
 }
 
@@ -704,8 +717,8 @@ main .section {
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 15px;
-  font-weight: 500;
-  color: var(--dark, #2b2520);
+  font-weight: 600;
+  color: var(--primary-dark, #7a5d38);
 }
 
 @media (max-width: 640px) {

@@ -103,7 +103,7 @@ while ( have_posts() ) :
 						<?php endif; ?>
 					</div>
 					<div class="story-nav-list">
-						<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="btn btn-outline story-nav-list-btn">
+						<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="btn story-nav-list-btn">
 							<i class="fas fa-th-large" aria-hidden="true"></i>
 							<?php esc_html_e( '병원이야기 목록으로', 'doduri' ); ?>
 						</a>
