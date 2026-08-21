@@ -592,20 +592,25 @@ main .section {
 }
 
 .story-single-media {
+  text-align: center;
   border-radius: 14px;
   overflow: hidden;
   background: var(--bg-light, #f7f3ee);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-.story-single-media a,
-.story-single-media img {
-  display: block;
+.story-single-media a {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .story-single-media img {
-  width: 100%;
+  display: block;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
   transition: transform 0.5s ease;
 }
 
