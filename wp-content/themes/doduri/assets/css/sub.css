@@ -634,6 +634,14 @@ main .section {
   margin: 10px 0;
 }
 
+.story-single-guide {
+  margin: 32px auto 14px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--primary-dark, #7a5d38);
+}
+
 .story-single-cta {
   margin-top: 34px;
   text-align: center;

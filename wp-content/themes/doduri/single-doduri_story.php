@@ -62,7 +62,17 @@ while ( have_posts() ) :
 						<p class="story-single-date"><?php echo esc_html( get_the_date() ); ?></p>
 					</header>
 
+					<?php
+					$content = get_the_content();
+					if ( ! empty( trim( $content ) ) ) :
+						?>
+						<div class="story-single-content">
+							<?php the_content(); ?>
+						</div>
+					<?php endif; ?>
+
 					<?php if ( $thumb ) : ?>
+						<p class="story-single-guide"><?php esc_html_e( '자세한 내용은 블로그 글을 참조해주세요. 아래 이미지 클릭 시 블로그 포스팅으로 이동합니다.', 'doduri' ); ?></p>
 						<div class="story-single-media">
 							<?php if ( $has_link ) : ?>
 								<a href="<?php echo esc_url( $external ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( '블로그에서 전체 보기', 'doduri' ); ?>">
@@ -71,15 +81,6 @@ while ( have_posts() ) :
 							<?php else : ?>
 								<?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php endif; ?>
-						</div>
-					<?php endif; ?>
-
-					<?php
-					$content = get_the_content();
-					if ( ! empty( trim( $content ) ) ) :
-						?>
-						<div class="story-single-content">
-							<?php the_content(); ?>
 						</div>
 					<?php endif; ?>
 
