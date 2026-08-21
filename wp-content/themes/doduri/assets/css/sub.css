@@ -593,10 +593,6 @@ main .section {
 
 .story-single-media {
   text-align: center;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--bg-light, #f7f3ee);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .story-single-media a {
@@ -611,6 +607,8 @@ main .section {
   max-width: 100%;
   max-height: 60vh;
   margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: transform 0.5s ease;
 }
 
