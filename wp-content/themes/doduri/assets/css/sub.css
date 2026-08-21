@@ -644,14 +644,28 @@ main .section {
   font-size: 13px;
 }
 
-/* 글 내비게이션 — 좌: 다음 글 / 우: 이전 글 */
+/* 글 내비게이션 — 좌: 다음 글 / 가운데: 목록 / 우: 이전 글 */
 .story-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 16px;
   margin-top: 50px;
   padding-top: 30px;
   border-top: 1px solid var(--border, #ece5db);
+}
+
+.story-nav-list {
+  text-align: center;
+}
+
+.story-nav-list-btn {
+  white-space: nowrap;
+}
+
+.story-nav-list-btn i {
+  margin-right: 8px;
+  font-size: 13px;
 }
 
 .story-nav-item a {
@@ -694,11 +708,6 @@ main .section {
   color: var(--dark, #2b2520);
 }
 
-.story-single-back {
-  margin-top: 36px;
-  text-align: center;
-}
-
 @media (max-width: 640px) {
   .story-single-title {
     font-size: 22px;
@@ -708,7 +717,12 @@ main .section {
     grid-template-columns: 1fr;
   }
 
+  .story-nav-list {
+    order: 3;
+  }
+
   .story-nav-prev {
+    order: 2;
     text-align: left;
   }
 }

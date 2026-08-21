@@ -93,30 +93,30 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</article>
 
-				<?php if ( $next_post || $prev_post ) : ?>
-					<nav class="story-nav" aria-label="<?php esc_attr_e( '병원이야기 글 내비게이션', 'doduri' ); ?>">
-						<div class="story-nav-item story-nav-next">
-							<?php if ( $next_post ) : ?>
-								<a href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
-									<span class="story-nav-label"><i class="fas fa-chevron-left" aria-hidden="true"></i> <?php esc_html_e( '다음 글', 'doduri' ); ?></span>
-									<span class="story-nav-title"><?php echo esc_html( get_the_title( $next_post ) ); ?></span>
-								</a>
-							<?php endif; ?>
-						</div>
-						<div class="story-nav-item story-nav-prev">
-							<?php if ( $prev_post ) : ?>
-								<a href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>">
-									<span class="story-nav-label"><?php esc_html_e( '이전 글', 'doduri' ); ?> <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
-									<span class="story-nav-title"><?php echo esc_html( get_the_title( $prev_post ) ); ?></span>
-								</a>
-							<?php endif; ?>
-						</div>
-					</nav>
-				<?php endif; ?>
-
-				<div class="story-single-back">
-					<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="btn btn-outline btn-sm"><?php esc_html_e( '목록으로', 'doduri' ); ?></a>
-				</div>
+				<nav class="story-nav" aria-label="<?php esc_attr_e( '병원이야기 글 내비게이션', 'doduri' ); ?>">
+					<div class="story-nav-item story-nav-next">
+						<?php if ( $next_post ) : ?>
+							<a href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
+								<span class="story-nav-label"><i class="fas fa-chevron-left" aria-hidden="true"></i> <?php esc_html_e( '다음 글', 'doduri' ); ?></span>
+								<span class="story-nav-title"><?php echo esc_html( get_the_title( $next_post ) ); ?></span>
+							</a>
+						<?php endif; ?>
+					</div>
+					<div class="story-nav-list">
+						<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="btn btn-outline story-nav-list-btn">
+							<i class="fas fa-th-large" aria-hidden="true"></i>
+							<?php esc_html_e( '병원이야기 목록으로', 'doduri' ); ?>
+						</a>
+					</div>
+					<div class="story-nav-item story-nav-prev">
+						<?php if ( $prev_post ) : ?>
+							<a href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>">
+								<span class="story-nav-label"><?php esc_html_e( '이전 글', 'doduri' ); ?> <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+								<span class="story-nav-title"><?php echo esc_html( get_the_title( $prev_post ) ); ?></span>
+							</a>
+						<?php endif; ?>
+					</div>
+				</nav>
 			</div>
 		</section>
 	</main>
