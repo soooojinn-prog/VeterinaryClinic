@@ -75,3 +75,15 @@ function doduri_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'doduri_body_classes' );
+
+/**
+ * KBoard 작성자 표시 — 관리자 계정이 쓴 글은 아이디 대신 "관리자" 로 노출.
+ * (글 저장 시점의 이름과 무관하게 화면 출력만 바꾸므로 기존 글에도 적용된다.)
+ */
+function doduri_kboard_admin_display( $user_display, $user_id ) {
+	if ( $user_id && user_can( (int) $user_id, 'manage_options' ) ) {
+		return esc_html__( '관리자', 'doduri' );
+	}
+	return $user_display;
+}
+add_filter( 'kboard_user_display', 'doduri_kboard_admin_display', 10, 2 );

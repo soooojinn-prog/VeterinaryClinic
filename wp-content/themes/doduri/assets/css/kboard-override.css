@@ -395,10 +395,43 @@
 
 /* ===== 모바일 ===== */
 @media (max-width: 768px) {
+	/* 전체 건수 + 정렬 드롭다운을 한 줄(좌/우)로 유지 */
 	#kboard-default-list .kboard-list-header {
-		flex-direction: column;
-		align-items: flex-start;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
 		gap: 10px;
+	}
+	#kboard-default-list .kboard-sort select {
+		height: 34px !important;
+		font-size: 13px !important;
+	}
+	/* 검색폼 — 필터 / 검색어 / 검색 버튼 한 줄 (KBoard 기본 모바일은 세로로 쌓음) */
+	#kboard-default-list .kboard-search {
+		padding: 12px;
+	}
+	#kboard-default-list .kboard-search form {
+		flex-direction: row;
+		flex-wrap: nowrap;
+		gap: 6px;
+	}
+	#kboard-default-list .kboard-search select {
+		flex: 0 0 auto;
+		width: auto !important;
+		padding: 9px 8px;
+		font-size: 13px;
+	}
+	#kboard-default-list .kboard-search input[type="text"] {
+		flex: 1 1 auto;
+		width: auto !important;
+		min-width: 0;
+		font-size: 14px;
+	}
+	#kboard-default-list .kboard-search button.kboard-default-button-small {
+		flex: 0 0 auto;
+		width: auto !important;
+		padding: 9px 14px !important;
+		white-space: nowrap;
 	}
 	#kboard-default-list .kboard-list thead {
 		display: none;
