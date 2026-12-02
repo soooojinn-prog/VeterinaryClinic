@@ -30,8 +30,7 @@ $card_query = new WP_Query(
 		'post_type'      => $post_type,
 		'posts_per_page' => 12,
 		'post_status'    => 'publish',
-		'orderby'        => 'date',
-		'order'          => 'DESC',
+		'orderby'        => doduri_card_orderby(),
 		'paged'          => $paged,
 	)
 );

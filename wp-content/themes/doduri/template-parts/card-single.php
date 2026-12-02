@@ -27,8 +27,9 @@ doduri_render_sub_header(
 );
 
 $thumb     = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'story-single-img' ) );
-$next_post = get_next_post();     // 다음 글 (더 최신).
-$prev_post = get_previous_post(); // 이전 글 (더 예전).
+// 목록 순서 기준 — 왼쪽 "다음 글" = 목록에서 앞(위) 글, 오른쪽 "이전 글" = 목록에서 뒤(아래) 글.
+$next_post = doduri_card_adjacent( get_the_ID(), 'prev' );
+$prev_post = doduri_card_adjacent( get_the_ID(), 'next' );
 ?>
 
 <main>

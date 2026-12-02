@@ -51,6 +51,7 @@ $doduri_latest_cpt = function ( $post_type ) use ( $doduri_post_image ) {
 			'post_type'      => $post_type,
 			'posts_per_page' => 1,
 			'post_status'    => 'publish',
+			'orderby'        => doduri_card_orderby(), // 목록 첫 번째 글과 동일
 			'no_found_rows'  => true,
 		)
 	);

@@ -42,7 +42,7 @@ function doduri_register_cpt_story() {
 			'has_archive'         => false,
 			'rewrite'             => array( 'slug' => 'story-view' ),
 			'exclude_from_search' => true,
-			'supports'            => array( 'title', 'editor', 'thumbnail' ),
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'page-attributes' ), // page-attributes = 순서(menu_order)
 			'show_in_rest'        => false,
 		)
 	);
@@ -77,7 +77,7 @@ function doduri_register_cpt_monthly() {
 			'has_archive'         => false,
 			'rewrite'             => array( 'slug' => 'monthly-view' ),
 			'exclude_from_search' => true,
-			'supports'            => array( 'title', 'editor', 'thumbnail' ),
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'page-attributes' ), // page-attributes = 순서(menu_order)
 			'show_in_rest'        => false,
 		)
 	);
@@ -143,3 +143,41 @@ function doduri_story_save_meta( $post_id ) {
 }
 add_action( 'save_post_doduri_story', 'doduri_story_save_meta' );
 add_action( 'save_post_doduri_monthly', 'doduri_story_save_meta' );
+
+/**
+ * 카드 게시판(병원이야기/월간도두리) 공통 정렬 — 순서(menu_order) 작은 순, 같으면 최신순.
+ * 관리자에서 "순서" 값 또는 끌어다 놓기 정렬 플러그인으로 조정.
+ * 순서를 건드리지 않은 글은 모두 0 이라 최신순과 동일.
+ */
+function doduri_card_orderby() {
+	return array(
+		'menu_order' => 'ASC',
+		'date'       => 'DESC',
+	);
+}
+
+/**
+ * 목록 순서 기준 앞/뒤 글.
+ *
+ * @param int    $post_id   현재 글 ID.
+ * @param string $direction 'prev' = 목록에서 앞(위) 글, 'next' = 목록에서 뒤(아래) 글.
+ * @return WP_Post|null
+ */
+function doduri_card_adjacent( $post_id, $direction ) {
+	$ids = get_posts(
+		array(
+			'post_type'      => get_post_type( $post_id ),
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => doduri_card_orderby(),
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	$i = array_search( (int) $post_id, array_map( 'intval', $ids ), true );
+	if ( false === $i ) {
+		return null;
+	}
+	$j = ( 'prev' === $direction ) ? $i - 1 : $i + 1;
+	return isset( $ids[ $j ] ) ? get_post( $ids[ $j ] ) : null;
+}
