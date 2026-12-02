@@ -14,35 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-set_query_var(
-	'doduri_sub_args',
-	array(
-		'bg'         => doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' ),
-		'title'      => __( '커뮤니티', 'doduri' ),
-		'subtitle'   => __( '궁금한 점을 남겨주시면 답변해 드리겠습니다', 'doduri' ),
-		'crumbs'     => array(
-			array(
-				'label' => __( '커뮤니티', 'doduri' ),
-				'url'   => home_url( '/story/' ),
-			),
-			array( 'label' => __( 'Q&A', 'doduri' ) ),
-		),
-		'tabs'       => array(
-			array( 'key' => 'story',  'label' => __( '병원이야기', 'doduri' ), 'url' => home_url( '/story/' ) ),
-			array( 'key' => 'notice', 'label' => __( '공지사항', 'doduri' ),   'url' => home_url( '/notice/' ) ),
-			array( 'key' => 'qna',    'label' => __( 'Q&A', 'doduri' ),         'url' => home_url( '/qna/' ) ),
-		),
-		'active_tab' => 'qna',
-	)
+doduri_render_sub_header(
+	'qna',
+	doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' )
 );
-get_template_part( 'template-parts/sub-page-header' );
 ?>
 
 <main>
 	<section class="section">
 		<div class="container">
 			<div class="section-header">
-				<p class="section-tag"><?php esc_html_e( 'Q&A', 'doduri' ); ?></p>
+				<p class="section-tag"><?php echo esc_html( doduri_page_label( 'qna' ) ); ?></p>
 			</div>
 			<div class="board-wrap">
 				<?php

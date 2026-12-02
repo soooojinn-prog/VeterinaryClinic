@@ -12,28 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-set_query_var(
-	'doduri_sub_args',
-	array(
-		'bg'         => doduri_option( 'sub_about_bg', DODURI_THEME_URI . '/assets/images/facility/facility1.png' ),
-		'title'      => __( '병원소개', 'doduri' ),
-		'subtitle'   => __( '도두리동물병원을 소개합니다', 'doduri' ),
-		'crumbs'     => array(
-			array(
-				'label' => __( '병원소개', 'doduri' ),
-				'url'   => home_url( '/greeting/' ),
-			),
-			array( 'label' => __( '의료진소개', 'doduri' ) ),
-		),
-		'tabs'       => array(
-			array( 'key' => 'greeting', 'label' => __( '인사말', 'doduri' ), 'url' => home_url( '/greeting/' ) ),
-			array( 'key' => 'doctor',   'label' => __( '의료진소개', 'doduri' ), 'url' => home_url( '/doctor/' ) ),
-			array( 'key' => 'facility', 'label' => __( '시설소개', 'doduri' ), 'url' => home_url( '/facility/' ) ),
-		),
-		'active_tab' => 'doctor',
-	)
+doduri_render_sub_header(
+	'doctor',
+	doduri_option( 'sub_about_bg', DODURI_THEME_URI . '/assets/images/facility/facility1.png' )
 );
-get_template_part( 'template-parts/sub-page-header' );
 
 $doctor_name = doduri_option( 'doctor_name', '김한민 원장' );
 
@@ -116,7 +98,7 @@ if ( is_array( $photo_field ) && ! empty( $photo_field['url'] ) ) {
 		<div class="container">
 
 			<div class="section-header">
-				<p class="section-tag"><?php esc_html_e( '의료진 소개', 'doduri' ); ?></p>
+				<p class="section-tag"><?php echo esc_html( doduri_page_label( 'doctor' ) ); ?></p>
 			</div>
 
 			<div class="doctor-card">

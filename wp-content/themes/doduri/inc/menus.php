@@ -1,6 +1,10 @@
 <?php
 /**
- * 메뉴 출력 헬퍼 — 워크 메뉴가 등록되지 않았을 때의 폴백 메뉴 포함.
+ * 메뉴 출력 헬퍼.
+ *
+ * 관리자 > 외모 > 메뉴 에서 'primary' / 'mobile' 위치에 메뉴를 지정하면 그 메뉴를 쓰고,
+ * 지정하지 않았으면 inc/page-structure.php 의 구조로 기본 메뉴를 만든다.
+ * 기본 메뉴의 이름도 관리자 화면 값(그룹 이름 = 사용자 정의하기, 페이지 이름 = 페이지 제목)을 따른다.
  *
  * @package Doduri
  */
@@ -11,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * PC 데스크톱 주메뉴 출력.
- * 워드프레스 메뉴가 'primary' 위치에 할당되지 않았으면 정적 폴백 메뉴 출력.
  */
 function doduri_render_primary_menu() {
 	if ( has_nav_menu( 'primary' ) ) {
@@ -26,33 +29,18 @@ function doduri_render_primary_menu() {
 		);
 		return;
 	}
-
-	// 폴백: 기존 정적 사이트 구조와 동일
 	?>
 	<ul class="nav-list">
-		<li class="nav-item has-dropdown" data-page="about">
-			<a href="<?php echo esc_url( home_url( '/greeting/' ) ); ?>"><?php esc_html_e( '병원소개', 'doduri' ); ?></a>
-			<ul class="dropdown">
-				<li><a href="<?php echo esc_url( home_url( '/greeting/' ) ); ?>"><?php esc_html_e( '인사말', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/doctor/' ) ); ?>"><?php esc_html_e( '의료진소개', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/facility/' ) ); ?>"><?php esc_html_e( '시설소개', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
-		<li class="nav-item has-dropdown" data-page="service">
-			<a href="<?php echo esc_url( home_url( '/service-subject/' ) ); ?>"><?php esc_html_e( '진료안내', 'doduri' ); ?></a>
-			<ul class="dropdown">
-				<li><a href="<?php echo esc_url( home_url( '/service-subject/' ) ); ?>"><?php esc_html_e( '진료과목', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/location/' ) ); ?>"><?php esc_html_e( '진료시간/오시는 길', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
-		<li class="nav-item has-dropdown" data-page="community">
-			<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>"><?php esc_html_e( '커뮤니티', 'doduri' ); ?></a>
-			<ul class="dropdown">
-				<li><a href="<?php echo esc_url( home_url( '/story/' ) ); ?>"><?php esc_html_e( '병원이야기', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/notice/' ) ); ?>"><?php esc_html_e( '공지사항', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/qna/' ) ); ?>"><?php esc_html_e( 'Q&A', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
+		<?php foreach ( doduri_page_groups() as $group_key => $group ) : ?>
+			<li class="nav-item has-dropdown" data-page="<?php echo esc_attr( $group_key ); ?>">
+				<a href="<?php echo esc_url( doduri_group_url( $group_key ) ); ?>"><?php echo esc_html( doduri_group_title( $group_key ) ); ?></a>
+				<ul class="dropdown">
+					<?php foreach ( array_keys( $group['pages'] ) as $slug ) : ?>
+						<li><a href="<?php echo esc_url( doduri_page_url( $slug ) ); ?>"><?php echo esc_html( doduri_page_label( $slug ) ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</li>
+		<?php endforeach; ?>
 	</ul>
 	<?php
 }
@@ -74,33 +62,18 @@ function doduri_render_mobile_menu() {
 		);
 		return;
 	}
-
-	// 폴백: 정적 사이트와 동일 구조
 	?>
 	<ul>
-		<li>
-			<a href="<?php echo esc_url( home_url( '/greeting/' ) ); ?>" class="mobile-link mobile-parent"><?php esc_html_e( '병원소개', 'doduri' ); ?></a>
-			<ul class="mobile-sub">
-				<li><a href="<?php echo esc_url( home_url( '/greeting/' ) ); ?>" class="mobile-link"><?php esc_html_e( '인사말', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/doctor/' ) ); ?>" class="mobile-link"><?php esc_html_e( '의료진소개', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/facility/' ) ); ?>" class="mobile-link"><?php esc_html_e( '시설소개', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
-		<li>
-			<a href="<?php echo esc_url( home_url( '/service-subject/' ) ); ?>" class="mobile-link mobile-parent"><?php esc_html_e( '진료안내', 'doduri' ); ?></a>
-			<ul class="mobile-sub">
-				<li><a href="<?php echo esc_url( home_url( '/service-subject/' ) ); ?>" class="mobile-link"><?php esc_html_e( '진료과목', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/location/' ) ); ?>" class="mobile-link"><?php esc_html_e( '진료시간/오시는 길', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
-		<li>
-			<a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="mobile-link mobile-parent"><?php esc_html_e( '커뮤니티', 'doduri' ); ?></a>
-			<ul class="mobile-sub">
-				<li><a href="<?php echo esc_url( home_url( '/story/' ) ); ?>" class="mobile-link"><?php esc_html_e( '병원이야기', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/notice/' ) ); ?>" class="mobile-link"><?php esc_html_e( '공지사항', 'doduri' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/qna/' ) ); ?>" class="mobile-link"><?php esc_html_e( 'Q&A', 'doduri' ); ?></a></li>
-			</ul>
-		</li>
+		<?php foreach ( doduri_page_groups() as $group_key => $group ) : ?>
+			<li>
+				<a href="<?php echo esc_url( doduri_group_url( $group_key ) ); ?>" class="mobile-link mobile-parent"><?php echo esc_html( doduri_group_title( $group_key ) ); ?></a>
+				<ul class="mobile-sub">
+					<?php foreach ( array_keys( $group['pages'] ) as $slug ) : ?>
+						<li><a href="<?php echo esc_url( doduri_page_url( $slug ) ); ?>" class="mobile-link"><?php echo esc_html( doduri_page_label( $slug ) ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</li>
+		<?php endforeach; ?>
 	</ul>
 	<?php
 }

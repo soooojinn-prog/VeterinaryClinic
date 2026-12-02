@@ -65,14 +65,10 @@ function doduri_body_classes( $classes ) {
 	}
 
 	if ( is_page() ) {
-		$slug = get_post_field( 'post_name', get_queried_object_id() );
-
-		if ( in_array( $slug, array( 'greeting', 'doctor', 'facility' ), true ) ) {
-			$classes[] = 'page-about';
-		} elseif ( in_array( $slug, array( 'service-subject', 'location' ), true ) ) {
-			$classes[] = 'page-service';
-		} elseif ( in_array( $slug, array( 'story', 'notice', 'qna' ), true ) ) {
-			$classes[] = 'page-community';
+		$slug  = get_post_field( 'post_name', get_queried_object_id() );
+		$group = doduri_group_of( $slug );
+		if ( $group ) {
+			$classes[] = 'page-' . $group;
 		}
 	}
 

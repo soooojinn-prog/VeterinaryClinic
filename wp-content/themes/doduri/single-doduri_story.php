@@ -21,32 +21,11 @@ while ( have_posts() ) :
 	$external = get_post_meta( get_the_ID(), '_story_external_url', true );
 	$has_link = ! empty( $external );
 
-	set_query_var(
-		'doduri_sub_args',
-		array(
-			'bg'         => doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' ),
-			'title'      => __( '커뮤니티', 'doduri' ),
-			'subtitle'   => __( '도두리동물병원의 일상과 소식', 'doduri' ),
-			'crumbs'     => array(
-				array(
-					'label' => __( '커뮤니티', 'doduri' ),
-					'url'   => home_url( '/story/' ),
-				),
-				array(
-					'label' => __( '병원이야기', 'doduri' ),
-					'url'   => home_url( '/story/' ),
-				),
-				array( 'label' => get_the_title() ),
-			),
-			'tabs'       => array(
-				array( 'key' => 'story',  'label' => __( '병원이야기', 'doduri' ), 'url' => home_url( '/story/' ) ),
-				array( 'key' => 'notice', 'label' => __( '공지사항', 'doduri' ),   'url' => home_url( '/notice/' ) ),
-				array( 'key' => 'qna',    'label' => __( 'Q&A', 'doduri' ),         'url' => home_url( '/qna/' ) ),
-			),
-			'active_tab' => 'story',
-		)
+	doduri_render_sub_header(
+		'story',
+		doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' ),
+		array( 'label' => get_the_title() )
 	);
-	get_template_part( 'template-parts/sub-page-header' );
 
 	$thumb     = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'story-single-img' ) );
 	$next_post = get_next_post();     // 다음 글 (더 최신).

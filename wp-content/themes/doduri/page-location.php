@@ -12,27 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-set_query_var(
-	'doduri_sub_args',
-	array(
-		'bg'         => doduri_option( 'sub_service_bg', DODURI_THEME_URI . '/assets/images/facility/facility5.png' ),
-		'title'      => __( '진료안내', 'doduri' ),
-		'subtitle'   => __( '도두리동물병원의 진료 서비스를 안내합니다', 'doduri' ),
-		'crumbs'     => array(
-			array(
-				'label' => __( '진료안내', 'doduri' ),
-				'url'   => home_url( '/service-subject/' ),
-			),
-			array( 'label' => __( '진료시간 / 오시는 길', 'doduri' ) ),
-		),
-		'tabs'       => array(
-			array( 'key' => 'subject',  'label' => __( '진료과목', 'doduri' ),                'url' => home_url( '/service-subject/' ) ),
-			array( 'key' => 'location', 'label' => __( '진료시간 / 오시는 길', 'doduri' ), 'url' => home_url( '/location/' ) ),
-		),
-		'active_tab' => 'location',
-	)
+doduri_render_sub_header(
+	'location',
+	doduri_option( 'sub_service_bg', DODURI_THEME_URI . '/assets/images/facility/facility5.png' )
 );
-get_template_part( 'template-parts/sub-page-header' );
 
 $info = doduri_site_info();
 
@@ -95,7 +78,7 @@ $kakao_channel = ! empty( $info['kakao'] ) ? $info['kakao'] : 'http://pf.kakao.c
 	<section id="location" class="section">
 		<div class="container">
 			<div class="section-header">
-				<p class="section-tag"><?php esc_html_e( '진료시간 / 오시는길', 'doduri' ); ?></p>
+				<p class="section-tag"><?php echo esc_html( doduri_page_label( 'location' ) ); ?></p>
 			</div>
 
 			<div class="location-wrap">

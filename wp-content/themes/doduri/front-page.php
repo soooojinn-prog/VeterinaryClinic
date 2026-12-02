@@ -61,7 +61,7 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 	<section class="home-clinics section">
 		<div class="container">
 			<div class="section-header">
-				<p class="section-tag"><?php esc_html_e( '진료안내', 'doduri' ); ?></p>
+				<p class="section-tag"><?php echo esc_html( doduri_group_title( 'service' ) ); ?></p>
 				<h2 class="section-title"><?php esc_html_e( '도두리의 3개 클리닉', 'doduri' ); ?></h2>
 			</div>
 			<ul class="home-clinic-grid">
@@ -82,7 +82,7 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 				</li>
 			</ul>
 			<div class="home-clinic-more">
-				<a href="<?php echo esc_url( home_url( '/service-subject/' ) ); ?>" class="btn btn-outline btn-sm"><?php esc_html_e( '진료과목 자세히 보기', 'doduri' ); ?></a>
+				<a href="<?php echo esc_url( doduri_page_url( 'service-subject' ) ); ?>" class="btn btn-outline btn-sm"><?php echo esc_html( sprintf( '%s 자세히 보기', doduri_page_label( 'service-subject' ) ) ); ?></a>
 			</div>
 		</div>
 	</section>

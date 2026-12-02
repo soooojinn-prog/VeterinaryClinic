@@ -15,28 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-set_query_var(
-	'doduri_sub_args',
-	array(
-		'bg'         => doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' ),
-		'title'      => __( '커뮤니티', 'doduri' ),
-		'subtitle'   => __( '도두리동물병원의 일상과 소식', 'doduri' ),
-		'crumbs'     => array(
-			array(
-				'label' => __( '커뮤니티', 'doduri' ),
-				'url'   => home_url( '/story/' ),
-			),
-			array( 'label' => __( '병원이야기', 'doduri' ) ),
-		),
-		'tabs'       => array(
-			array( 'key' => 'story',  'label' => __( '병원이야기', 'doduri' ), 'url' => home_url( '/story/' ) ),
-			array( 'key' => 'notice', 'label' => __( '공지사항', 'doduri' ),   'url' => home_url( '/notice/' ) ),
-			array( 'key' => 'qna',    'label' => __( 'Q&A', 'doduri' ),         'url' => home_url( '/qna/' ) ),
-		),
-		'active_tab' => 'story',
-	)
+doduri_render_sub_header(
+	'story',
+	doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' )
 );
-get_template_part( 'template-parts/sub-page-header' );
 
 $paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 
@@ -56,7 +38,7 @@ $story_query = new WP_Query(
 	<section class="section">
 		<div class="container">
 			<div class="section-header">
-				<p class="section-tag"><?php esc_html_e( '병원이야기', 'doduri' ); ?></p>
+				<p class="section-tag"><?php echo esc_html( doduri_page_label( 'story' ) ); ?></p>
 			</div>
 
 			<?php if ( $story_query->have_posts() ) : ?>

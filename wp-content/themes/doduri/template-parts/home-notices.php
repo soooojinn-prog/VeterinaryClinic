@@ -76,7 +76,7 @@ if ( empty( $notices ) ) {
 <section class="home-notices section">
 	<div class="container">
 		<div class="section-header">
-			<p class="section-tag"><?php esc_html_e( '공지사항', 'doduri' ); ?></p>
+			<p class="section-tag"><?php echo esc_html( doduri_page_label( 'notice' ) ); ?></p>
 			<h2 class="section-title"><?php esc_html_e( '도두리 새소식', 'doduri' ); ?></h2>
 		</div>
 
@@ -92,7 +92,7 @@ if ( empty( $notices ) ) {
 				<?php endforeach; ?>
 			</ul>
 			<div class="home-notice-more">
-				<a href="<?php echo esc_url( home_url( '/notice/' ) ); ?>" class="btn btn-outline btn-sm"><?php esc_html_e( '공지사항 전체보기', 'doduri' ); ?></a>
+				<a href="<?php echo esc_url( doduri_page_url( 'notice' ) ); ?>" class="btn btn-outline btn-sm"><?php echo esc_html( sprintf( '%s 전체보기', doduri_page_label( 'notice' ) ) ); ?></a>
 			</div>
 		<?php else : ?>
 			<p class="home-notice-empty"><?php esc_html_e( '등록된 공지가 아직 없습니다.', 'doduri' ); ?></p>
