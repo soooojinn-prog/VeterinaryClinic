@@ -44,7 +44,7 @@ function doduri_page_groups() {
 			'pages'         => array(
 				'story'  => array( '병원이야기', '도두리동물병원의 일상과 소식' ),
 				'notice' => array( '공지사항', '도두리동물병원의 새로운 소식을 전합니다' ),
-				'qna'    => array( 'Q&A', '궁금한 점을 남겨주시면 답변해 드리겠습니다' ),
+				'monthly' => array( '월간도두리', '매달 전하는 도두리동물병원 소식' ),
 			),
 		),
 	);

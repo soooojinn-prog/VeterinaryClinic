@@ -1,9 +1,10 @@
 <?php
 /**
- * CPT — doduri_story (병원이야기 카드 게시글).
+ * CPT — doduri_story (병원이야기) / doduri_monthly (월간도두리) 카드 게시글.
  *
  * 각 글은 제목 + 대표 이미지 + (선택)본문 + 외부 블로그 URL(meta `_story_external_url`) 보유.
- * page-story.php 에서 WP_Query 로 카드 그리드 출력. 카드 클릭 시 내부 상세 페이지(single-doduri_story.php)로 이동.
+ * page-story.php / page-monthly.php 에서 카드 그리드 출력(template-parts/card-list.php).
+ * 카드 클릭 시 내부 상세 페이지(single-*.php → template-parts/card-single.php)로 이동.
  * 상세 페이지에서 대표 이미지/버튼 클릭 시 외부 블로그로 이동.
  *
  * @package Doduri
@@ -47,6 +48,41 @@ function doduri_register_cpt_story() {
 	);
 }
 add_action( 'init', 'doduri_register_cpt_story' );
+
+function doduri_register_cpt_monthly() {
+	$labels = array(
+		'name'               => __( '월간도두리', 'doduri' ),
+		'singular_name'      => __( '월간도두리', 'doduri' ),
+		'menu_name'          => __( '월간도두리', 'doduri' ),
+		'add_new'            => __( '새 글 추가', 'doduri' ),
+		'add_new_item'       => __( '새 월간도두리 글', 'doduri' ),
+		'edit_item'          => __( '월간도두리 글 편집', 'doduri' ),
+		'new_item'           => __( '새 월간도두리 글', 'doduri' ),
+		'view_item'          => __( '월간도두리 글 보기', 'doduri' ),
+		'search_items'       => __( '월간도두리 검색', 'doduri' ),
+		'not_found'          => __( '글이 없습니다.', 'doduri' ),
+		'not_found_in_trash' => __( '휴지통에 글이 없습니다.', 'doduri' ),
+	);
+
+	register_post_type(
+		'doduri_monthly',
+		array(
+			'labels'              => $labels,
+			'public'              => true,
+			'publicly_queryable'  => true,
+			'show_ui'             => true,
+			'show_in_menu'        => true,
+			'menu_position'       => 6,
+			'menu_icon'           => 'dashicons-calendar-alt',
+			'has_archive'         => false,
+			'rewrite'             => array( 'slug' => 'monthly-view' ),
+			'exclude_from_search' => true,
+			'supports'            => array( 'title', 'editor', 'thumbnail' ),
+			'show_in_rest'        => false,
+		)
+	);
+}
+add_action( 'init', 'doduri_register_cpt_monthly' );
 
 /**
  * 외부 URL 메타박스 — 대표 이미지 클릭 시 이동할 네이버 블로그(또는 외부) URL.
@@ -106,3 +142,4 @@ function doduri_story_save_meta( $post_id ) {
 	}
 }
 add_action( 'save_post_doduri_story', 'doduri_story_save_meta' );
+add_action( 'save_post_doduri_monthly', 'doduri_story_save_meta' );

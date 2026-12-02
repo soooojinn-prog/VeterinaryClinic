@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: 진료시간 / 오시는 길 (service-location)
+ * Template Name: 오시는 길 / 진료시간 (service-location)
  * 슬러그 'location' 페이지에 적용.
  *
  * @package Doduri
