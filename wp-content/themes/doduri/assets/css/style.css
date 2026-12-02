@@ -1863,7 +1863,7 @@ footer::before {
 .floating-buttons {
   position: fixed;
   right: 24px;
-  top: calc(50% + 32px);
+  top: calc(50% + 48px); /* 슬라이드 다음 버튼(.hero-next, 높이 48px)과 24px 간격 */
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1881,13 +1881,13 @@ footer::before {
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.12);
   color: var(--dark);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   transition: var(--transition);
   border: 1px solid var(--gray-light);
 }
 .float-btn i {
-  font-size: 18px;
+  font-size: 22px;
   color: var(--primary);
 }
 .float-btn:hover {

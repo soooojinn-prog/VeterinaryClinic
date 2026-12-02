@@ -92,7 +92,7 @@ function doduri_story_add_meta_box() {
 		'doduri_story_external_url',
 		__( '외부 블로그 URL', 'doduri' ),
 		'doduri_story_render_meta_box',
-		'doduri_story',
+		array( 'doduri_story', 'doduri_monthly' ),
 		'side',
 		'high'
 	);
