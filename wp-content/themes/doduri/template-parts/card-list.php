@@ -49,7 +49,11 @@ $card_query = new WP_Query(
 					<?php
 					while ( $card_query->have_posts() ) :
 						$card_query->the_post();
-						$thumb = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => 'story-card-img' ) );
+						// 세로로 긴 이미지(높이 > 너비)는 상단 기준으로 잘리도록 클래스 추가.
+						$thumb_meta  = wp_get_attachment_metadata( get_post_thumbnail_id() );
+						$is_portrait = ! empty( $thumb_meta['width'] ) && ! empty( $thumb_meta['height'] ) && $thumb_meta['height'] > $thumb_meta['width'];
+						$thumb_class = 'story-card-img' . ( $is_portrait ? ' is-portrait' : '' );
+						$thumb       = get_the_post_thumbnail( get_the_ID(), 'large', array( 'class' => $thumb_class ) );
 						?>
 						<article class="story-card has-link">
 							<a href="<?php the_permalink(); ?>" class="story-card-link" aria-label="<?php echo esc_attr( get_the_title() ); ?>">

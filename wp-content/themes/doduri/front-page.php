@@ -87,8 +87,8 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 		</div>
 	</section>
 
-	<!-- 공지사항 미리보기 -->
-	<?php get_template_part( 'template-parts/home-notices' ); ?>
+	<!-- 커뮤니티 최신 글 (병원이야기 / 공지사항 / 월간도두리) -->
+	<?php get_template_part( 'template-parts/home-latest' ); ?>
 
 	<!-- 진료시간 / 오시는길 요약 -->
 	<?php
@@ -113,20 +113,51 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 					<p class="home-summary-notice"><?php echo esc_html( $hours_closed_h ); ?></p>
 				</div>
 
-				<div class="home-summary-card">
-					<h3><i class="fas fa-map-marker-alt"></i> <?php esc_html_e( '오시는 길', 'doduri' ); ?></h3>
-					<p class="home-summary-addr"><?php echo esc_html( $info_for_home['address'] ); ?></p>
-					<p class="home-summary-tel"><a href="<?php echo esc_url( $info_for_home['phone_link'] ); ?>"><?php echo esc_html( $info_for_home['phone'] ); ?></a></p>
-					<div class="home-summary-btns">
-						<a href="<?php echo esc_url( $naver_url_h ); ?>" target="_blank" rel="noopener" class="map-btn naver"><?php esc_html_e( '네이버 지도', 'doduri' ); ?></a>
-						<a href="<?php echo esc_url( $kakao_map_url_h ); ?>" target="_blank" rel="noopener" class="map-btn kakao"><?php esc_html_e( '카카오 지도', 'doduri' ); ?></a>
-						<a href="<?php echo esc_url( $kakao_url_h ); ?>" target="_blank" rel="noopener" class="map-btn kakao-ch"><?php esc_html_e( '카톡 채널', 'doduri' ); ?></a>
+				<div class="home-summary-card home-summary-location">
+					<div class="home-summary-loc-info">
+						<h3><i class="fas fa-map-marker-alt"></i> <?php esc_html_e( '오시는 길', 'doduri' ); ?></h3>
+						<p class="home-summary-addr"><?php echo esc_html( $info_for_home['address'] ); ?></p>
+						<p class="home-summary-tel"><a href="<?php echo esc_url( $info_for_home['phone_link'] ); ?>"><?php echo esc_html( $info_for_home['phone'] ); ?></a></p>
+						<div class="home-summary-btns">
+							<a href="<?php echo esc_url( $naver_url_h ); ?>" target="_blank" rel="noopener" class="map-btn naver"><?php esc_html_e( '네이버 지도', 'doduri' ); ?></a>
+							<a href="<?php echo esc_url( $kakao_map_url_h ); ?>" target="_blank" rel="noopener" class="map-btn kakao"><?php esc_html_e( '카카오 지도', 'doduri' ); ?></a>
+							<a href="<?php echo esc_url( $kakao_url_h ); ?>" target="_blank" rel="noopener" class="map-btn kakao-ch"><?php esc_html_e( '카톡 채널', 'doduri' ); ?></a>
+						</div>
 					</div>
+					<div class="home-summary-map" id="home-naver-map" aria-label="<?php esc_attr_e( '병원 위치 지도', 'doduri' ); ?>"></div>
 				</div>
 
 			</div>
 		</div>
 	</section>
+
+	<script>
+	(function () {
+		function initHomeMap() {
+			var el = document.getElementById('home-naver-map');
+			if (!el || typeof naver === 'undefined' || !naver.maps || !naver.maps.Service) {
+				return;
+			}
+			var query = <?php echo wp_json_encode( doduri_option( 'location_geocode_query', '인천 계양구 용종로 2' ) ); ?>;
+			naver.maps.Service.geocode({ query: query }, function (status, response) {
+				var lat = 37.5372, lng = 126.7222;
+				if (status === naver.maps.Service.Status.OK && response.v2.addresses.length > 0) {
+					lat = parseFloat(response.v2.addresses[0].y);
+					lng = parseFloat(response.v2.addresses[0].x);
+				}
+				var position = new naver.maps.LatLng(lat, lng);
+				// 작은 미리보기 지도 — 페이지 스크롤을 방해하지 않도록 휠 확대 끔
+				var map = new naver.maps.Map(el, { center: position, zoom: 16, scrollWheel: false });
+				new naver.maps.Marker({ position: position, map: map });
+			});
+		}
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initHomeMap);
+		} else {
+			initHomeMap();
+		}
+	})();
+	</script>
 
 </main>
 

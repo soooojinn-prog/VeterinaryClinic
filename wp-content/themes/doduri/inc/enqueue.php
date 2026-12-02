@@ -96,8 +96,8 @@ function doduri_enqueue_assets() {
 		);
 	}
 
-	// 네이버 지도 SDK — 오시는 길 페이지에서만
-	if ( is_page( 'location' ) ) {
+	// 네이버 지도 SDK — 오시는 길 페이지 + 메인(오시는 길 미리보기 지도)
+	if ( is_page( 'location' ) || is_front_page() ) {
 		wp_enqueue_script(
 			'doduri-naver-maps',
 			'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=goa90mkxm6&submodules=geocoder',
