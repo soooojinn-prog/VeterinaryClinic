@@ -100,10 +100,6 @@ $info = doduri_site_info();
 	</div>
 </footer>
 
-<button class="back-to-top" id="backToTop" aria-label="<?php esc_attr_e( '맨 위로', 'doduri' ); ?>">
-	<i class="fas fa-chevron-up"></i>
-</button>
-
 <?php get_template_part( 'template-parts/floating-buttons' ); ?>
 
 <?php wp_footer(); ?>

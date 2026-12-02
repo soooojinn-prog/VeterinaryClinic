@@ -33,4 +33,8 @@ $kakao_href = ! empty( $info['kakao'] ) ? $info['kakao'] : 'http://pf.kakao.com/
 			<span><?php esc_html_e( '인스타', 'doduri' ); ?></span>
 		</a>
 	<?php endif; ?>
+	<!-- 맨 위로 — PC: 플로팅 버튼 묶음 맨 아래에 이어서 배치 / 태블릿·모바일: CSS 로 별도 고정 위치 -->
+	<button class="back-to-top" id="backToTop" aria-label="<?php esc_attr_e( '맨 위로', 'doduri' ); ?>">
+		<i class="fas fa-chevron-up"></i>
+	</button>
 </div>

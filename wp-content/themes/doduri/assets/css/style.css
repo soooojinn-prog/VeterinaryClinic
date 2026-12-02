@@ -1900,6 +1900,12 @@ footer::before {
 .float-btn:hover i {
   color: white;
 }
+/* PC: 맨 위로 버튼은 플로팅 버튼 묶음 맨 아래에 이어 붙임 (겹침 방지) */
+@media (min-width: 901px) {
+  .floating-buttons .back-to-top {
+    position: static;
+  }
+}
 /* 태블릿: 크기만 축소 */
 @media (max-width: 900px) {
   .floating-buttons {
