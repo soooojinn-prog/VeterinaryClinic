@@ -422,6 +422,20 @@
 	#kboard-default-list .kboard-list tbody td.kboard-list-uid {
 		display: none;
 	}
+	/* 작성자/날짜/추천/조회 칸은 제목 아래 한 줄 요약(.kboard-mobile-contents)과 중복 → 숨김 */
+	#kboard-default-list .kboard-list tbody td.kboard-list-user,
+	#kboard-default-list .kboard-list tbody td.kboard-list-date,
+	#kboard-default-list .kboard-list tbody td.kboard-list-vote,
+	#kboard-default-list .kboard-list tbody td.kboard-list-view {
+		display: none;
+	}
+	/* 제목 + 한 줄 요약을 카드 안쪽 여백에 맞춤 */
+	#kboard-default-list .kboard-list tbody td.kboard-list-title {
+		padding: 8px 16px 4px;
+	}
+	#kboard-default-list .kboard-list .kboard-mobile-contents {
+		margin-top: 6px;
+	}
 	#kboard-default-document {
 		padding: 20px 16px;
 	}
