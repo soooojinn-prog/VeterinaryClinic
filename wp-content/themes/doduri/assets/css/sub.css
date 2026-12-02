@@ -429,9 +429,10 @@ main .section {
 }
 
 /* ===== 병원이야기 카드 그리드 ===== */
+/* PC 3열 — 카드 폭 약 365px. 제목 "도두리동물병원 건강검진 리포트 소개"(약 315px)가 1줄에 들어가는 기준 */
 .story-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   margin-top: 40px;
 }
@@ -487,7 +488,7 @@ main .section {
 }
 
 .story-card-title {
-  padding: 18px 20px 22px;
+  padding: 18px 16px 22px;
   font-size: 16px;
   font-weight: 600;
   color: var(--dark, #2b2520);
