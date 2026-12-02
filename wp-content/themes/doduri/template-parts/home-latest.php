@@ -150,14 +150,14 @@ $doduri_latest_notice = function () use ( $doduri_first_img, $doduri_post_image 
 
 $columns = array(
 	array(
-		'slug' => 'story',
-		'icon' => 'fas fa-paw',
-		'item' => $doduri_latest_cpt( 'doduri_story' ),
-	),
-	array(
 		'slug' => 'notice',
 		'icon' => 'fas fa-bullhorn',
 		'item' => $doduri_latest_notice(),
+	),
+	array(
+		'slug' => 'story',
+		'icon' => 'fas fa-paw',
+		'item' => $doduri_latest_cpt( 'doduri_story' ),
 	),
 	array(
 		'slug' => 'monthly',

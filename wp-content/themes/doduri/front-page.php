@@ -102,16 +102,10 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 	?>
 	<section class="home-summary section">
 		<div class="container">
+			<div class="section-header">
+				<p class="section-tag"><?php echo esc_html( doduri_page_label( 'location' ) ); ?></p>
+			</div>
 			<div class="home-summary-grid">
-
-				<div class="home-summary-card">
-					<h3><i class="far fa-clock"></i> <?php esc_html_e( '진료시간', 'doduri' ); ?></h3>
-					<dl>
-						<dt><?php esc_html_e( '진료', 'doduri' ); ?></dt><dd><?php echo esc_html( $hours_open_h ); ?></dd>
-						<dt><?php esc_html_e( '휴게', 'doduri' ); ?></dt><dd><?php echo esc_html( $hours_break_h ); ?></dd>
-					</dl>
-					<p class="home-summary-notice"><?php echo esc_html( $hours_closed_h ); ?></p>
-				</div>
 
 				<div class="home-summary-card home-summary-location">
 					<div class="home-summary-loc-info">
@@ -125,6 +119,15 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 						</div>
 					</div>
 					<div class="home-summary-map" id="home-naver-map" aria-label="<?php esc_attr_e( '병원 위치 지도', 'doduri' ); ?>"></div>
+				</div>
+
+				<div class="home-summary-card">
+					<h3><i class="far fa-clock"></i> <?php esc_html_e( '진료시간', 'doduri' ); ?></h3>
+					<dl>
+						<dt><?php esc_html_e( '진료', 'doduri' ); ?></dt><dd><?php echo esc_html( $hours_open_h ); ?></dd>
+						<dt><?php esc_html_e( '휴게', 'doduri' ); ?></dt><dd><?php echo esc_html( $hours_break_h ); ?></dd>
+					</dl>
+					<p class="home-summary-notice"><?php echo esc_html( $hours_closed_h ); ?></p>
 				</div>
 
 			</div>

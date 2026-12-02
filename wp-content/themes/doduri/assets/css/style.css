@@ -2122,13 +2122,24 @@ footer::before {
 
 .home-summary {
   background: #fff;
-  padding-top: 0; /* 위 커뮤니티 최신 글 영역과 간격 축소 */
+  padding-top: 20px; /* 위 커뮤니티 영역 padding-bottom 40px 과 합쳐 제목 위 간격 60px */
 }
-/* 진료시간(좁게) : 오시는 길 + 지도(넓게) */
+/* 오시는 길 + 지도(넓게, 왼쪽) : 진료시간(좁게, 오른쪽) */
 .home-summary-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 20px;
+}
+
+/* 메인 섹션 제목(진료안내 / 커뮤니티 / 오시는 길) 위아래 간격 축소 */
+.home-clinics.section,
+.home-latest.section {
+  padding-top: 60px;
+}
+.home-clinics .section-header,
+.home-latest .section-header,
+.home-summary .section-header {
+  margin-bottom: 36px;
 }
 .home-summary-location {
   display: flex;
