@@ -146,8 +146,17 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 					lng = parseFloat(response.v2.addresses[0].x);
 				}
 				var position = new naver.maps.LatLng(lat, lng);
-				// 작은 미리보기 지도 — 페이지 스크롤을 방해하지 않도록 휠 확대 끔
-				var map = new naver.maps.Map(el, { center: position, zoom: 16, scrollWheel: false });
+				// 작은 미리보기 지도 — 휠 확대는 끄고(페이지 스크롤 방해 방지) +/- 버튼으로 확대·축소
+				var map = new naver.maps.Map(el, {
+					center: position,
+					zoom: 15,
+					scrollWheel: false,
+					zoomControl: true,
+					zoomControlOptions: {
+						style: naver.maps.ZoomControlStyle.SMALL,
+						position: naver.maps.Position.TOP_RIGHT
+					}
+				});
 				new naver.maps.Marker({ position: position, map: map });
 			});
 		}

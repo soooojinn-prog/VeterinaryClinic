@@ -175,7 +175,15 @@ $kakao_channel = ! empty( $info['kakao'] ) ? $info['kakao'] : 'http://pf.kakao.c
 			}
 
 			var position = new naver.maps.LatLng(lat, lng);
-			var map = new naver.maps.Map('naver-map', { center: position, zoom: 17 });
+			var map = new naver.maps.Map('naver-map', {
+				center: position,
+				zoom: 16,
+				zoomControl: true,
+				zoomControlOptions: {
+					style: naver.maps.ZoomControlStyle.SMALL,
+					position: naver.maps.Position.TOP_RIGHT
+				}
+			});
 			var marker = new naver.maps.Marker({ position: position, map: map });
 			var infoWindow = new naver.maps.InfoWindow({
 				content: <?php echo wp_json_encode( '<div style="padding:8px 12px;font-size:13px;font-weight:700;white-space:nowrap;">' . $info['name_ko'] . '</div>' ); ?>

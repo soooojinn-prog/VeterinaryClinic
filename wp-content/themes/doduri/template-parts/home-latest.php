@@ -15,9 +15,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * CPT 최신 글 1건 → array( title, url, date ) 또는 null.
+ * 본문 HTML 의 첫 번째 <img> src. 없으면 빈 문자열.
  */
-$doduri_latest_cpt = function ( $post_type ) {
+$doduri_first_img = function ( $html ) {
+	if ( $html && preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $html, $m ) ) {
+		return $m[1];
+	}
+	return '';
+};
+
+/**
+ * 대표 이미지 정보 → array( url, portrait ). 대표 이미지가 없으면 본문 첫 이미지.
+ */
+$doduri_post_image = function ( $post_id ) use ( $doduri_first_img ) {
+	$thumb_id = get_post_thumbnail_id( $post_id );
+	if ( $thumb_id ) {
+		$meta = wp_get_attachment_metadata( $thumb_id );
+		return array(
+			'url'      => wp_get_attachment_image_url( $thumb_id, 'medium_large' ),
+			'portrait' => ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['height'] > $meta['width'],
+		);
+	}
+	return array(
+		'url'      => $doduri_first_img( get_post_field( 'post_content', $post_id ) ),
+		'portrait' => false,
+	);
+};
+
+/**
+ * CPT 최신 글 1건 → array( title, url, date, image ) 또는 null.
+ */
+$doduri_latest_cpt = function ( $post_type ) use ( $doduri_post_image ) {
 	$q = new WP_Query(
 		array(
 			'post_type'      => $post_type,
@@ -33,6 +61,7 @@ $doduri_latest_cpt = function ( $post_type ) {
 			'title' => get_the_title(),
 			'url'   => get_permalink(),
 			'date'  => get_the_date( 'Y.m.d' ),
+			'image' => $doduri_post_image( get_the_ID() ),
 		);
 	}
 	wp_reset_postdata();
@@ -42,7 +71,7 @@ $doduri_latest_cpt = function ( $post_type ) {
 /**
  * 공지사항 최신 글 1건 → array( title, url, date ) 또는 null.
  */
-$doduri_latest_notice = function () {
+$doduri_latest_notice = function () use ( $doduri_first_img, $doduri_post_image ) {
 	if ( class_exists( 'KBContent' ) ) {
 		global $wpdb;
 		$boards_table  = $wpdb->prefix . 'kboard_board_setting';
@@ -70,6 +99,13 @@ $doduri_latest_notice = function () {
 				if ( ! empty( $row->date ) && strlen( $row->date ) >= 8 ) {
 					$date = substr( $row->date, 0, 4 ) . '.' . substr( $row->date, 4, 2 ) . '.' . substr( $row->date, 6, 2 );
 				}
+				// 이미지: KBoard 썸네일 → 본문 첫 이미지
+				$image_url = '';
+				if ( ! empty( $row->thumbnail_file ) ) {
+					$image_url = site_url( '/' . ltrim( $row->thumbnail_file, '/' ) );
+				} elseif ( ! empty( $row->content ) ) {
+					$image_url = $doduri_first_img( $row->content );
+				}
 				return array(
 					'title' => $row->title,
 					'url'   => add_query_arg(
@@ -80,6 +116,10 @@ $doduri_latest_notice = function () {
 						doduri_page_url( 'notice' )
 					),
 					'date'  => $date,
+					'image' => array(
+						'url'      => $image_url,
+						'portrait' => false,
+					),
 				);
 			}
 		}
@@ -101,6 +141,7 @@ $doduri_latest_notice = function () {
 			'title' => get_the_title(),
 			'url'   => get_permalink(),
 			'date'  => get_the_date( 'Y.m.d' ),
+			'image' => $doduri_post_image( get_the_ID() ),
 		);
 	}
 	wp_reset_postdata();
@@ -142,6 +183,13 @@ $columns = array(
 					</header>
 					<?php if ( $col['item'] ) : ?>
 						<a href="<?php echo esc_url( $col['item']['url'] ); ?>" class="home-latest-post">
+							<span class="home-latest-media">
+								<?php if ( ! empty( $col['item']['image']['url'] ) ) : ?>
+									<img src="<?php echo esc_url( $col['item']['image']['url'] ); ?>" alt="" loading="lazy" class="<?php echo $col['item']['image']['portrait'] ? 'is-portrait' : ''; ?>" />
+								<?php else : ?>
+									<span class="home-latest-placeholder"><i class="<?php echo esc_attr( $col['icon'] ); ?>" aria-hidden="true"></i></span>
+								<?php endif; ?>
+							</span>
 							<span class="home-latest-title"><?php echo esc_html( $col['item']['title'] ); ?></span>
 							<?php if ( ! empty( $col['item']['date'] ) ) : ?>
 								<span class="home-latest-date"><?php echo esc_html( $col['item']['date'] ); ?></span>

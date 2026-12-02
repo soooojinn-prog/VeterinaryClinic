@@ -172,7 +172,7 @@
 }
 #subject .section-header,
 #location .section-header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .content-placeholder p {
@@ -183,6 +183,15 @@
 /* ===== 서브 페이지 섹션 패딩 축소 ===== */
 main .section {
   padding: 60px 0;
+}
+/* 탭 ↔ 섹션 제목(예: 시설소개) ↔ 본문 간격 축소 */
+main section.section:first-of-type,
+#subject.section,
+#location.section {
+  padding-top: 36px;
+}
+main .section-header {
+  margin-bottom: 28px;
 }
 
 /* ===== 페이지 섹션 제목 (인사말 / 의료진소개 / 병원시설 공통) ===== */
@@ -434,7 +443,6 @@ main .section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  margin-top: 40px;
 }
 
 .story-card {
