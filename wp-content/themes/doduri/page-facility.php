@@ -13,36 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'facility',
-	doduri_option( 'sub_about_bg', DODURI_THEME_URI . '/assets/images/facility/facility1.png' )
+	'facility'
 );
 
-// 시설 이미지 — ACF 갤러리(image array) 또는 fallback 으로 테마의 facility1~4.jpg
-$gallery = doduri_option( 'facility_gallery', null );
-$images  = array();
-
-if ( is_array( $gallery ) && ! empty( $gallery ) ) {
-	foreach ( $gallery as $g ) {
-		if ( is_array( $g ) && ! empty( $g['url'] ) ) {
-			$images[] = array(
-				'url' => $g['url'],
-				'alt' => isset( $g['alt'] ) ? $g['alt'] : '',
-			);
-		} elseif ( is_string( $g ) ) {
-			$images[] = array( 'url' => $g, 'alt' => '' );
-		}
-	}
-}
-
-if ( empty( $images ) ) {
-	for ( $i = 1; $i <= 5; $i++ ) {
-		$images[] = array(
-			'url' => DODURI_THEME_URI . '/assets/images/facility/facility' . $i . '.png',
-			'alt' => sprintf( __( '병원 시설 %d', 'doduri' ), $i ),
-		);
-	}
-}
-
+// 시설 사진 — 외모 > 사용자 정의하기 > 이미지 (비우면 기본 main1~4.png). inc/images.php
+$images = doduri_facility_images();
 $total = count( $images );
 ?>
 
@@ -64,7 +39,7 @@ $total = count( $images );
 						<?php foreach ( $images as $idx => $img ) :
 							$active = ( $idx === 0 ) ? ' active' : ''; ?>
 							<div class="slider-slide<?php echo esc_attr( $active ); ?>">
-								<img src="<?php echo esc_url( $img['url'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>" />
+								<img src="<?php echo esc_url( $img['url'] ); ?>" alt="<?php echo esc_attr( $img['alt'] ); ?>"<?php echo $img['portrait'] ? ' class="is-portrait"' : ''; ?> />
 							</div>
 						<?php endforeach; ?>
 					</div>

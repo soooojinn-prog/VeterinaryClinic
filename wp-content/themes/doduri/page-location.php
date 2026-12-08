@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'location',
-	doduri_option( 'sub_service_bg', DODURI_THEME_URI . '/assets/images/facility/facility5.png' )
+	'location'
 );
 
 $info = doduri_site_info();

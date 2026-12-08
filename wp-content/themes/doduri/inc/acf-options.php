@@ -102,33 +102,3 @@ function doduri_fee_guide_image_url_2() {
 	return _doduri_theme_mod_image_url( 'fee_guide_image_2' );
 }
 
-/**
- * 메인 히어로 슬라이드 이미지 URL 배열 — fallback: 시설 사진 5장.
- *
- * @return array<string>
- */
-function doduri_hero_slide_urls() {
-	$slides = doduri_option( 'home_hero_slides', array() );
-
-	$urls = array();
-	if ( is_array( $slides ) && ! empty( $slides ) ) {
-		foreach ( $slides as $item ) {
-			if ( is_array( $item ) && ! empty( $item['url'] ) ) {
-				$urls[] = $item['url'];
-			} elseif ( is_string( $item ) && $item !== '' ) {
-				$urls[] = $item;
-			}
-		}
-	}
-
-	if ( ! empty( $urls ) ) {
-		return $urls;
-	}
-
-	// fallback: 시설 사진 5장
-	$fallback = array();
-	for ( $i = 1; $i <= 5; $i++ ) {
-		$fallback[] = DODURI_THEME_URI . '/assets/images/facility/facility' . $i . '.png';
-	}
-	return $fallback;
-}

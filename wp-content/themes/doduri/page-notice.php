@@ -15,8 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'notice',
-	doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' )
+	'notice'
 );
 ?>
 

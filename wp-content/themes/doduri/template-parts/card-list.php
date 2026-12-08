@@ -19,8 +19,7 @@ $page_slug = $card_args['page_slug'];
 $label     = doduri_page_label( $page_slug );
 
 doduri_render_sub_header(
-	$page_slug,
-	doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' )
+	$page_slug
 );
 
 $paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );

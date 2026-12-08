@@ -261,6 +261,10 @@ main .section-header {
   object-fit: cover;
   display: block;
 }
+/* 세로 사진은 잘리지 않게 전체 노출 (좌우는 슬라이더 배경색) */
+.slider-slide img.is-portrait {
+  object-fit: contain;
+}
 
 /* 좌우 화살표 버튼 */
 .slider-btn {

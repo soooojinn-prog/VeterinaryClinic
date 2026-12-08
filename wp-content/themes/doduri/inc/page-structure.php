@@ -155,11 +155,12 @@ function doduri_group_url( $group ) {
 /**
  * 서브 페이지 헤더(배너 + 위치 표시 + 탭) 출력.
  *
+ * 배너 이미지는 doduri_sub_header_bg() (inc/images.php) — 페이지 대표 이미지 → 그룹 배너 → 기본.
+ *
  * @param string $active_slug 현재 탭 페이지 슬러그.
- * @param string $bg          배너 배경 이미지 URL.
  * @param array  $extra_crumb 마지막에 덧붙일 위치 표시 (예: 병원이야기 상세의 글 제목). 선택.
  */
-function doduri_render_sub_header( $active_slug, $bg, $extra_crumb = array() ) {
+function doduri_render_sub_header( $active_slug, $extra_crumb = array() ) {
 	$group  = doduri_group_of( $active_slug );
 	$groups = doduri_page_groups();
 
@@ -191,7 +192,7 @@ function doduri_render_sub_header( $active_slug, $bg, $extra_crumb = array() ) {
 	set_query_var(
 		'doduri_sub_args',
 		array(
-			'bg'         => $bg,
+			'bg'         => doduri_sub_header_bg( $active_slug ),
 			'title'      => doduri_group_title( $group ),
 			'subtitle'   => doduri_page_subtitle( $active_slug ),
 			'crumbs'     => $crumbs,

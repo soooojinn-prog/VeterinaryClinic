@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'doctor',
-	doduri_option( 'sub_about_bg', DODURI_THEME_URI . '/assets/images/facility/facility1.png' )
+	'doctor'
 );
 
 $doctor_name = doduri_option( 'doctor_name', '김한민 원장' );

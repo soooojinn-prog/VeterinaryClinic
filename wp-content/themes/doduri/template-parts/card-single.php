@@ -22,7 +22,6 @@ $has_link = ! empty( $external );
 
 doduri_render_sub_header(
 	$page_slug,
-	doduri_option( 'sub_community_bg', DODURI_THEME_URI . '/assets/images/facility/facility4.png' ),
 	array( 'label' => get_the_title() )
 );
 

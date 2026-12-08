@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'service-subject',
-	doduri_option( 'sub_service_bg', DODURI_THEME_URI . '/assets/images/facility/facility5.png' )
+	'service-subject'
 );
 
 // 진료과목 항목 — ACF repeater 또는 정적 fallback

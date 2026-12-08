@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 doduri_render_sub_header(
-	'greeting',
-	doduri_option( 'sub_about_bg', DODURI_THEME_URI . '/assets/images/facility/facility1.png' )
+	'greeting'
 );
 
 // 인사말 텍스트 — ACF 옵션 → 기본값
