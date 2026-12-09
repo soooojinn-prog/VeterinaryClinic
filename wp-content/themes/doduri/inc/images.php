@@ -3,7 +3,7 @@
  * 메인 슬라이드 / 서브 페이지 배너 이미지 — 관리자 화면에서 지정.
  *
  * 외모 > 사용자 정의하기 > "이미지" 섹션:
- *   - 메인 슬라이드 1~5 : 지정한 칸만 순서대로 노출. 모두 비우면 테마 기본 4장(main1~4.png).
+ *   - 메인 슬라이드 1~5 : 지정한 칸만 순서대로 노출. 모두 비우면 테마 기본 4장(main1~4.jpg).
  *   - 시설소개 사진 1~5 : 시설소개 페이지 갤러리. 모두 비우면 기본 4장.
  *   - 그룹 배너 이미지   : 병원소개 / 진료안내 / 커뮤니티.
  * 서브 배너 우선순위: 페이지 대표 이미지 → 그룹 배너 이미지 → 테마 기본 이미지.
@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'DODURI_IMAGE_SLOTS', 5 );
 
 /**
- * 테마 기본 이미지 URL (assets/images/main/main{n}.png).
+ * 테마 기본 이미지 URL (assets/images/main/main{n}.jpg).
  */
 function doduri_default_image( $n ) {
-	return DODURI_THEME_URI . '/assets/images/main/main' . (int) $n . '.png';
+	return DODURI_THEME_URI . '/assets/images/main/main' . (int) $n . '.jpg';
 }
 
 /**
@@ -70,7 +70,7 @@ function doduri_facility_images() {
 		return $images;
 	}
 	for ( $i = 1; $i <= 4; $i++ ) {
-		$size     = @getimagesize( DODURI_THEME_DIR . '/assets/images/main/main' . $i . '.png' );
+		$size     = @getimagesize( DODURI_THEME_DIR . '/assets/images/main/main' . $i . '.jpg' );
 		$images[] = array(
 			'url'      => doduri_default_image( $i ),
 			'alt'      => sprintf( '병원 시설 %d', $i ),

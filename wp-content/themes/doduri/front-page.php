@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 // 히어로 영역 — ACF 옵션이 있으면 그것을, 없으면 정적 프로토타입의 기본값 사용
-$hero_slides      = doduri_hero_slide_urls(); // 사용자 정의하기 > 이미지 (비우면 기본 main1~4.png)
+$hero_slides      = doduri_hero_slide_urls(); // 사용자 정의하기 > 이미지 (비우면 기본 main1~4.jpg)
 $hero_tag         = doduri_option( 'home_hero_tag', '도두리동물병원' );
 $hero_title_line1 = doduri_option( 'home_hero_title_line1', '우리 동네 평생 건강 지킴이,' );
 $hero_title_em    = doduri_option( 'home_hero_title_em', '도두리동물병원' );
