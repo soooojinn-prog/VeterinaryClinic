@@ -70,3 +70,24 @@ function doduri_redirect_old_qna() {
 	}
 }
 add_action( 'template_redirect', 'doduri_redirect_old_qna', 1 );
+
+/**
+ * 서버에 남은 저화질 기본 이미지(main1~4.png) 삭제 — 배포(mirror)는 파일을 지우지 않으므로 1회 정리.
+ * 모두 지워지면 옵션을 남겨 다시 실행하지 않는다.
+ */
+function doduri_cleanup_old_main_png() {
+	if ( get_option( 'doduri_cleanup_main_png' ) ) {
+		return;
+	}
+	$left = 0;
+	for ( $i = 1; $i <= 4; $i++ ) {
+		$file = DODURI_THEME_DIR . '/assets/images/main/main' . $i . '.png';
+		if ( file_exists( $file ) && ! @unlink( $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$left++;
+		}
+	}
+	if ( 0 === $left ) {
+		update_option( 'doduri_cleanup_main_png', 1 );
+	}
+}
+add_action( 'init', 'doduri_cleanup_old_main_png' );
