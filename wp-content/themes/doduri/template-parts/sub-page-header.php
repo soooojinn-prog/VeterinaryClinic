@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $args = get_query_var( 'doduri_sub_args', array() );
 
 $bg          = isset( $args['bg'] ) ? $args['bg'] : 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=1600&q=80';
+$bg_pos      = isset( $args['bg_pos'] ) ? (int) $args['bg_pos'] : 50;
 $big_title   = isset( $args['title'] ) ? $args['title'] : '';
 $subtitle    = isset( $args['subtitle'] ) ? $args['subtitle'] : '';
 $crumbs      = isset( $args['crumbs'] ) && is_array( $args['crumbs'] ) ? $args['crumbs'] : array();
@@ -21,7 +22,7 @@ $active_tab  = isset( $args['active_tab'] ) ? $args['active_tab'] : '';
 
 <!-- ===== 서브 페이지 헤더 ===== -->
 <div class="sub-page-header">
-	<div class="sub-page-header-bg" style="background-image: url('<?php echo esc_url( $bg ); ?>')"></div>
+	<div class="sub-page-header-bg" style="background-image: url('<?php echo esc_url( $bg ); ?>'); background-position: center <?php echo (int) $bg_pos; ?>%"></div>
 	<div class="sub-page-header-overlay"></div>
 	<div class="container sub-page-header-content">
 		<h1><?php echo esc_html( $big_title ); ?></h1>

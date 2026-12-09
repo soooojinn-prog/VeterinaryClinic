@@ -22,9 +22,9 @@ $info = doduri_site_info();
 $geocode_query = doduri_option( 'location_geocode_query', '인천 계양구 용종로 2' );
 
 // 진료시간
-$hours_open    = doduri_option( 'hours_open', '오전 10시 ~ 오후 7시' );
-$hours_break   = doduri_option( 'hours_break', '오후 1시 ~ 오후 2시' );
-$hours_closed  = doduri_option( 'hours_closed_notice', '※ 목요일, 일요일은 휴진입니다.' );
+$hours_open    = doduri_text( 'hours_open' );
+$hours_break   = doduri_text( 'hours_break' );
+$hours_closed  = doduri_text( 'hours_closed_notice' );
 
 // 교통수단 안내
 $bus_info     = doduri_option( 'access_bus', '계산중학교 / 부평동초등학교 / 대동아파트 정류장 하차 (도보 5분 이내)' );

@@ -25,25 +25,53 @@ function doduri_default_image( $n ) {
 }
 
 /**
- * 메인 히어로 슬라이드 이미지 URL 배열 (항상 1개 이상).
- *
- * @return array<string>
+ * 이미지 세로 위치 선택지 (background-position 의 세로 %).
  */
-function doduri_hero_slide_urls() {
-	$urls = array();
+function doduri_image_pos_choices() {
+	return array(
+		0   => '맨 위',
+		25  => '위쪽',
+		50  => '가운데 (기본)',
+		75  => '아래쪽',
+		100 => '맨 아래',
+	);
+}
+
+/**
+ * 저장된 세로 위치(%) — 선택지 밖이면 50.
+ */
+function doduri_image_pos( $mod ) {
+	$pos = (int) get_theme_mod( $mod, 50 );
+	return array_key_exists( $pos, doduri_image_pos_choices() ) ? $pos : 50;
+}
+
+/**
+ * 메인 히어로 슬라이드 배열 (항상 1개 이상) — array( url, pos ).
+ * 칸 n 의 세로 위치는 칸 n 이미지(모두 비었으면 기본 n번째 사진)에 적용.
+ *
+ * @return array<array{url:string,pos:int}>
+ */
+function doduri_hero_slides() {
+	$slides = array();
 	for ( $i = 1; $i <= DODURI_IMAGE_SLOTS; $i++ ) {
 		$url = _doduri_theme_mod_image_url( 'doduri_hero_slide_' . $i );
 		if ( $url ) {
-			$urls[] = $url;
+			$slides[] = array(
+				'url' => $url,
+				'pos' => doduri_image_pos( 'doduri_hero_slide_' . $i . '_pos' ),
+			);
 		}
 	}
-	if ( ! empty( $urls ) ) {
-		return $urls;
+	if ( ! empty( $slides ) ) {
+		return $slides;
 	}
 	for ( $i = 1; $i <= 4; $i++ ) {
-		$urls[] = doduri_default_image( $i );
+		$slides[] = array(
+			'url' => doduri_default_image( $i ),
+			'pos' => doduri_image_pos( 'doduri_hero_slide_' . $i . '_pos' ),
+		);
 	}
-	return $urls;
+	return $slides;
 }
 
 /**
@@ -113,6 +141,13 @@ function doduri_sub_header_bg( $slug ) {
 }
 
 /**
+ * 서브 페이지 배너 사진 세로 위치(%) — 그룹 단위 설정 (페이지 대표 이미지에도 적용).
+ */
+function doduri_sub_header_bg_pos( $slug ) {
+	return doduri_image_pos( 'doduri_group_' . doduri_group_of( $slug ) . '_bg_pos' );
+}
+
+/**
  * 외모 > 사용자 정의하기 > "이미지" 섹션.
  */
 function doduri_images_customizer( $wp_customize ) {
@@ -147,12 +182,33 @@ function doduri_images_customizer( $wp_customize ) {
 		);
 	};
 
+	$add_pos = function ( $id, $label ) use ( $wp_customize ) {
+		$wp_customize->add_setting(
+			$id,
+			array(
+				'default'           => 50,
+				'sanitize_callback' => 'absint',
+			)
+		);
+		$wp_customize->add_control(
+			$id,
+			array(
+				'label'       => $label,
+				'description' => '화면 크기에 맞춰 잘릴 때 사진의 어느 부분을 보여줄지 고릅니다.',
+				'section'     => 'doduri_images',
+				'type'        => 'select',
+				'choices'     => doduri_image_pos_choices(),
+			)
+		);
+	};
+
 	for ( $i = 1; $i <= DODURI_IMAGE_SLOTS; $i++ ) {
 		$add_image(
 			'doduri_hero_slide_' . $i,
 			'메인 슬라이드 ' . $i,
 			1 === $i ? '지정한 칸만 순서대로 노출됩니다. 모두 비우면 기본 이미지 4장이 나옵니다.' : ''
 		);
+		$add_pos( 'doduri_hero_slide_' . $i . '_pos', '메인 슬라이드 ' . $i . ' — 사진 위치' );
 	}
 
 	for ( $i = 1; $i <= DODURI_IMAGE_SLOTS; $i++ ) {
@@ -169,6 +225,7 @@ function doduri_images_customizer( $wp_customize ) {
 			doduri_group_title( $key ) . ' 상단 배너',
 			'이 그룹 페이지들의 기본 배너입니다. (페이지 대표 이미지가 있으면 그것이 우선)'
 		);
+		$add_pos( 'doduri_group_' . $key . '_bg_pos', doduri_group_title( $key ) . ' 상단 배너 — 사진 위치' );
 	}
 }
 add_action( 'customize_register', 'doduri_images_customizer' );

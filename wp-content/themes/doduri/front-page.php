@@ -12,19 +12,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 // 히어로 영역 — ACF 옵션이 있으면 그것을, 없으면 정적 프로토타입의 기본값 사용
-$hero_slides      = doduri_hero_slide_urls(); // 사용자 정의하기 > 이미지 (비우면 기본 main1~4.jpg)
-$hero_tag         = doduri_option( 'home_hero_tag', '도두리동물병원' );
-$hero_title_line1 = doduri_option( 'home_hero_title_line1', '우리 동네 평생 건강 지킴이,' );
-$hero_title_em    = doduri_option( 'home_hero_title_em', '도두리동물병원' );
-$hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으로 지역에서도 믿고 맡길 수 있는\n주치의 같은 병원을 지향합니다." );
+$hero_slides      = doduri_hero_slides();      // 사용자 정의하기 > 이미지 (비우면 기본 main1~4.jpg)
+$hero_tag         = doduri_text( 'home_hero_tag' );
+$hero_title_line1 = doduri_text( 'home_hero_title_line1' );
+$hero_title_em    = doduri_text( 'home_hero_title_em' );
+$hero_desc        = doduri_text( 'home_hero_desc' );
 ?>
 
 <!-- ===== HERO ===== -->
 <section id="hero">
 	<div class="hero-slides">
-		<?php foreach ( $hero_slides as $idx => $img_url ) : ?>
+		<?php foreach ( $hero_slides as $idx => $slide ) : ?>
 			<div class="hero-slide<?php echo 0 === $idx ? ' active' : ''; ?>" data-index="<?php echo (int) $idx; ?>">
-				<div class="hero-bg" style="background-image: url('<?php echo esc_url( $img_url ); ?>')"></div>
+				<div class="hero-bg" style="background-image: url('<?php echo esc_url( $slide['url'] ); ?>'); background-position: center <?php echo (int) $slide['pos']; ?>%"></div>
 				<div class="hero-overlay"></div>
 				<div class="hero-content">
 					<p class="hero-tag"><?php echo esc_html( $hero_tag ); ?></p>
@@ -42,7 +42,7 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 		<button class="hero-prev" aria-label="<?php esc_attr_e( '이전 슬라이드', 'doduri' ); ?>"><i class="fas fa-chevron-left"></i></button>
 		<button class="hero-next" aria-label="<?php esc_attr_e( '다음 슬라이드', 'doduri' ); ?>"><i class="fas fa-chevron-right"></i></button>
 		<div class="hero-dots">
-			<?php foreach ( $hero_slides as $idx => $img_url ) : ?>
+			<?php foreach ( $hero_slides as $idx => $slide ) : ?>
 				<button type="button" class="dot<?php echo 0 === $idx ? ' active' : ''; ?>" data-index="<?php echo (int) $idx; ?>" aria-label="<?php printf( esc_attr__( '슬라이드 %d', 'doduri' ), (int) ( $idx + 1 ) ); ?>"></button>
 			<?php endforeach; ?>
 		</div>
@@ -62,23 +62,23 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 		<div class="container">
 			<div class="section-header">
 				<p class="section-tag"><?php echo esc_html( doduri_group_title( 'service' ) ); ?></p>
-				<h2 class="section-title"><?php esc_html_e( '도두리의 3개 클리닉', 'doduri' ); ?></h2>
+				<h2 class="section-title"><?php echo esc_html( doduri_text( 'home_clinics_title' ) ); ?></h2>
 			</div>
 			<ul class="home-clinic-grid">
 				<li>
 					<i class="fas fa-stethoscope"></i>
-					<h3><?php esc_html_e( '건강검진 클리닉', 'doduri' ); ?></h3>
-					<p><?php esc_html_e( '체계적인 건강검진으로 질병을 조기에 발견합니다.', 'doduri' ); ?></p>
+					<h3><?php echo esc_html( doduri_text( 'home_clinic1_name' ) ); ?></h3>
+					<p><?php echo esc_html( doduri_text( 'home_clinic1_desc' ) ); ?></p>
 				</li>
 				<li>
 					<i class="fas fa-heartbeat"></i>
-					<h3><?php esc_html_e( '내과 클리닉', 'doduri' ); ?></h3>
-					<p><?php esc_html_e( '내과 질환의 정확한 진단과 맞춤 치료.', 'doduri' ); ?></p>
+					<h3><?php echo esc_html( doduri_text( 'home_clinic2_name' ) ); ?></h3>
+					<p><?php echo esc_html( doduri_text( 'home_clinic2_desc' ) ); ?></p>
 				</li>
 				<li>
 					<i class="fas fa-user-md"></i>
-					<h3><?php esc_html_e( '순환기·시니어 클리닉', 'doduri' ); ?></h3>
-					<p><?php esc_html_e( '심장 질환과 고령 동물 전문 진료.', 'doduri' ); ?></p>
+					<h3><?php echo esc_html( doduri_text( 'home_clinic3_name' ) ); ?></h3>
+					<p><?php echo esc_html( doduri_text( 'home_clinic3_desc' ) ); ?></p>
 				</li>
 			</ul>
 			<div class="home-clinic-more">
@@ -93,9 +93,9 @@ $hero_desc        = doduri_option( 'home_hero_desc', "임상 경험을 바탕으
 	<!-- 진료시간 / 오시는길 요약 -->
 	<?php
 	$info_for_home  = doduri_site_info();
-	$hours_open_h   = doduri_option( 'hours_open', '오전 10시 ~ 오후 7시' );
-	$hours_break_h  = doduri_option( 'hours_break', '오후 1시 ~ 오후 2시' );
-	$hours_closed_h = doduri_option( 'hours_closed_notice', '※ 목요일, 일요일은 휴진입니다.' );
+	$hours_open_h   = doduri_text( 'hours_open' );
+	$hours_break_h  = doduri_text( 'hours_break' );
+	$hours_closed_h = doduri_text( 'hours_closed_notice' );
 	$kakao_url_h    = ! empty( $info_for_home['kakao'] ) ? $info_for_home['kakao'] : 'http://pf.kakao.com/_lwlTX';
 	$naver_url_h    = doduri_option( 'naver_map_url', 'https://naver.me/5nhPYsQU' );
 	$kakao_map_url_h = doduri_option( 'kakao_map_url', 'https://map.kakao.com/link/search/도두리동물병원' );
