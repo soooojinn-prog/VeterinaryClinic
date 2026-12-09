@@ -119,12 +119,23 @@ function doduri_customizer_preview_assets() {
 		array(
 			'slots'     => DODURI_IMAGE_SLOTS,
 			'groups'    => array_keys( doduri_page_groups() ),
-			// 메인 문구 글꼴·색상: key => array( 종류, CSS 변수, 기본값 )
-			'heroStyle' => array_map(
-				function ( $f ) {
-					return array( $f[0], $f[1], $f[3] );
-				},
-				doduri_hero_style_fields()
+			// 문구 글꼴·색상: [ { prefix, selector, fields: key => [ 종류, CSS 변수, 기본값 ] } ]
+			'textStyles' => array_values(
+				array_map(
+					function ( $g ) {
+						return array(
+							'prefix'   => $g['prefix'],
+							'selector' => $g['selector'],
+							'fields'   => array_map(
+								function ( $f ) {
+									return array( $f[0], $f[1], $f[3] );
+								},
+								$g['fields']
+							),
+						);
+					},
+					doduri_text_style_groups()
+				)
 			),
 		)
 	);

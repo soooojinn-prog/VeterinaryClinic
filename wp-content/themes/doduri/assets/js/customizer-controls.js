@@ -24,18 +24,23 @@
 	}
 
 	// 우리 슬라이더(range) 옆에 현재 값 % 표시
-	api.bind('ready', function () {
-		$('#sub-accordion-section-doduri_images, #sub-accordion-section-doduri_hero_style')
-			.find('input[type="range"]')
-			.each(function () {
-				var input = $(this);
-				var out = $('<span class="doduri-range-val"></span>').insertAfter(input);
-				var show = function () {
-					out.text(input.val() + '%');
-				};
-				input.on('input change', show);
-				show();
-			});
+	// (컨트롤은 섹션을 열 때 그려지므로 embedded 이후에 붙임)
+	api.control.bind('add', function (control) {
+		if (control.params.type !== 'range' || control.id.indexOf('doduri_') !== 0) {
+			return;
+		}
+		control.deferred.embedded.done(function () {
+			var input = control.container.find('input[type="range"]');
+			if (!input.length || input.next('.doduri-range-val').length) {
+				return;
+			}
+			var out = $('<span class="doduri-range-val"></span>').insertAfter(input);
+			var show = function () {
+				out.text(input.val() + '%');
+			};
+			input.on('input change', show);
+			show();
+		});
 	});
 
 	api.controlConstructor.doduri_focus = api.Control.extend({

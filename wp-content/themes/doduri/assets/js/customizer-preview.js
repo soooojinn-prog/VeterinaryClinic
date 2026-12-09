@@ -63,34 +63,38 @@
 		bindSlot(i);
 	}
 
-	// 메인 문구 글꼴·색상 → #hero 의 CSS 변수
-	$.each(cfg.heroStyle || {}, function (key, field) {
-		var type = field[0];
-		var cssVar = field[1];
-		var def = String(field[2]);
-		api('doduri_hero_' + key, function (v) {
-			v.bind(function (val) {
-				var hero = document.getElementById('hero');
-				if (!hero) {
-					return;
-				}
-				val = String(val);
-				if (val === '' || val === def) {
-					hero.style.removeProperty(cssVar);
-					if (type === 'shadow') {
-						hero.style.removeProperty('--hero-extra-shadow');
-					}
-					return;
-				}
-				if (type === 'scale' || type === 'shadow') {
-					hero.style.setProperty(cssVar, String((parseInt(val, 10) || 0) / 100));
-					if (type === 'shadow') {
-						var extra = Math.max(0, (parseInt(val, 10) || 0) - 100) / 100;
-						hero.style.setProperty('--hero-extra-shadow', extra > 0 ? '0 1px 10px rgba(0,0,0,' + Math.round(60 * extra) / 100 + ')' : 'none');
-					}
-				} else {
-					hero.style.setProperty(cssVar, val);
-				}
+	// 문구 글꼴·색상 (메인 #hero / 서브 .sub-page-header) → 대상 요소의 CSS 변수
+	$.each(cfg.textStyles || {}, function (_, group) {
+		$.each(group.fields, function (key, field) {
+			var type = field[0];
+			var cssVar = field[1];
+			var def = String(field[2]);
+			var extraVar = cssVar.replace('-shadow', '-extra-shadow');
+
+			api(group.prefix + key, function (v) {
+				v.bind(function (val) {
+					val = String(val);
+					$(group.selector).each(function () {
+						var el = this;
+						if (val === '' || val === def) {
+							el.style.removeProperty(cssVar);
+							if (type === 'shadow') {
+								el.style.removeProperty(extraVar);
+							}
+							return;
+						}
+						if (type === 'color' || type === 'weight') {
+							el.style.setProperty(cssVar, val);
+							return;
+						}
+						var n = parseInt(val, 10) || 0;
+						el.style.setProperty(cssVar, String(n / 100));
+						if (type === 'shadow') {
+							var extra = Math.max(0, n - 100) / 100;
+							el.style.setProperty(extraVar, extra > 0 ? '0 1px 10px rgba(0,0,0,' + Math.round(60 * extra) / 100 + ')' : 'none');
+						}
+					});
+				});
 			});
 		});
 	});

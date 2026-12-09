@@ -22,7 +22,8 @@ $active_tab  = isset( $args['active_tab'] ) ? $args['active_tab'] : '';
 ?>
 
 <!-- ===== 서브 페이지 헤더 ===== -->
-<div class="sub-page-header">
+<?php $sub_style = doduri_text_style_attr( 'sub' ); // 사용자 정의하기 > 서브 페이지 > 상단 문구 글꼴·색상 ?>
+<div class="sub-page-header"<?php echo $sub_style ? ' style="' . esc_attr( $sub_style ) . '"' : ''; ?>>
 	<div class="sub-page-header-bg" data-group="<?php echo esc_attr( $bg_group ); ?>" style="background-image: url('<?php echo esc_url( $bg ); ?>'); background-position: <?php echo esc_attr( $bg_focus ); ?>"></div>
 	<div class="sub-page-header-overlay"></div>
 	<div class="container sub-page-header-content">

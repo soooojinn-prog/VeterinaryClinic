@@ -42,18 +42,26 @@
   width: 100%;
 }
 
+/* 상단 문구 크기·굵기·색상·그림자 / 배경 어둡기 — 사용자 정의하기 > 서브 페이지 > "상단 문구 글꼴·색상".
+   .sub-page-header 에 --sub-* 변수로 지정. 변수가 없으면 아래 기본값(원래 디자인). */
+.sub-page-header-overlay {
+  background-color: rgba(0,0,0,var(--sub-dim, 0));
+}
+
 .sub-page-header-content h1 {
-  font-size: clamp(28px, 4vw, 48px);
-  font-weight: 800;
+  font-size: calc(clamp(28px, 4vw, 48px) * var(--sub-title-scale, 1));
+  font-weight: var(--sub-title-weight, 800);
+  color: var(--sub-title-color, inherit);
   letter-spacing: -0.02em;
   margin-bottom: 10px;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  text-shadow: 0 2px 20px rgba(0,0,0,calc(0.4 * var(--sub-shadow, 1)));
 }
 
 .sub-page-header-content p {
-  font-size: 16px;
-  font-weight: 300;
-  color: rgba(255,255,255,0.8);
+  font-size: calc(16px * var(--sub-desc-scale, 1));
+  font-weight: var(--sub-desc-weight, 300);
+  color: var(--sub-desc-color, rgba(255,255,255,0.8));
+  text-shadow: var(--sub-extra-shadow, none);
   margin-bottom: 18px;
 }
 
@@ -62,12 +70,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.6);
+  font-size: calc(13px * var(--sub-crumb-scale, 1));
+  color: var(--sub-crumb-color, rgba(255,255,255,0.6));
+  text-shadow: var(--sub-extra-shadow, none);
 }
 
 .breadcrumb a {
-  color: rgba(255,255,255,0.6);
+  color: var(--sub-crumb-color, rgba(255,255,255,0.6));
   transition: color 0.2s;
 }
 
