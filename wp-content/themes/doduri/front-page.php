@@ -20,7 +20,8 @@ $hero_desc        = doduri_text( 'home_hero_desc' );
 ?>
 
 <!-- ===== HERO ===== -->
-<section id="hero">
+<?php $hero_style = doduri_hero_style_attr(); // 사용자 정의하기 > 메인 문구 글꼴·색상 ?>
+<section id="hero"<?php echo $hero_style ? ' style="' . esc_attr( $hero_style ) . '"' : ''; ?>>
 	<div class="hero-slides">
 		<?php foreach ( $hero_slides as $idx => $slide ) : ?>
 			<div class="hero-slide hero-pos-<?php echo esc_attr( $slide['text_pos'] ); ?> hero-align-<?php echo esc_attr( $slide['align'] ); ?><?php echo 0 === $idx ? ' active' : ''; ?>" data-index="<?php echo (int) $idx; ?>" data-slot="<?php echo (int) $slide['slot']; ?>">

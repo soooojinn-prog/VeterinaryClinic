@@ -440,34 +440,43 @@ body.page-home #header.scrolled .hamburger span { background: var(--dark); }
   max-width: 760px;
   z-index: 2;
 }
+/* 메인 문구 크기·굵기·색상·그림자 — 사용자 정의하기 > "메인 문구 글꼴·색상" 이 #hero 에 --hero-* 변수로 지정.
+   변수가 없으면 아래 기본값(원래 디자인) 그대로. */
 .hero-tag {
   display: inline-block;
-  background: rgba(255,255,255,0.15);
+  background: var(--hero-tag-bg, rgba(255,255,255,0.15));
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,0.3);
-  color: white;
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--hero-tag-color, white);
+  font-size: calc(13px * var(--hero-tag-scale, 1));
+  font-weight: var(--hero-tag-weight, 500);
+  text-shadow: var(--hero-extra-shadow, none);
   letter-spacing: 2px;
   padding: 8px 22px;
   border-radius: 30px;
   margin-bottom: 24px;
 }
 .hero-content h1 {
-  font-size: clamp(26px, 4vw, 56px);
-  font-weight: 800;
+  font-size: calc(clamp(26px, 4vw, 56px) * var(--hero-title-scale, 1));
+  font-weight: var(--hero-title-weight, 800);
+  color: var(--hero-title-color, inherit);
   line-height: 1.18;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
-  text-shadow: 0 2px 28px rgba(0,0,0,0.38), 0 1px 4px rgba(0,0,0,0.22);
+  text-shadow:
+    0 2px 28px rgba(0,0,0,calc(0.38 * var(--hero-shadow, 1))),
+    0 1px 4px rgba(0,0,0,calc(0.22 * var(--hero-shadow, 1)));
 }
 .hero-content h1 em {
   font-style: normal;
-  color: var(--primary-light);
+  font-weight: var(--hero-em-weight, inherit);
+  color: var(--hero-em-color, var(--primary-light));
 }
 .hero-desc {
-  font-size: clamp(15px, 1.5vw, 18px);
-  font-weight: 300;
+  font-size: calc(clamp(15px, 1.5vw, 18px) * var(--hero-desc-scale, 1));
+  font-weight: var(--hero-desc-weight, 300);
+  color: var(--hero-desc-color, inherit);
+  text-shadow: var(--hero-extra-shadow, none);
   opacity: 0.9;
   margin-bottom: 40px;
   line-height: 1.8;

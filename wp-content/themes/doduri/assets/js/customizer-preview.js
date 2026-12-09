@@ -63,6 +63,38 @@
 		bindSlot(i);
 	}
 
+	// 메인 문구 글꼴·색상 → #hero 의 CSS 변수
+	$.each(cfg.heroStyle || {}, function (key, field) {
+		var type = field[0];
+		var cssVar = field[1];
+		var def = String(field[2]);
+		api('doduri_hero_' + key, function (v) {
+			v.bind(function (val) {
+				var hero = document.getElementById('hero');
+				if (!hero) {
+					return;
+				}
+				val = String(val);
+				if (val === '' || val === def) {
+					hero.style.removeProperty(cssVar);
+					if (type === 'shadow') {
+						hero.style.removeProperty('--hero-extra-shadow');
+					}
+					return;
+				}
+				if (type === 'scale' || type === 'shadow') {
+					hero.style.setProperty(cssVar, String((parseInt(val, 10) || 0) / 100));
+					if (type === 'shadow') {
+						var extra = Math.max(0, (parseInt(val, 10) || 0) - 100) / 100;
+						hero.style.setProperty('--hero-extra-shadow', extra > 0 ? '0 1px 10px rgba(0,0,0,' + Math.round(60 * extra) / 100 + ')' : 'none');
+					}
+				} else {
+					hero.style.setProperty(cssVar, val);
+				}
+			});
+		});
+	});
+
 	$.each(cfg.groups, function (_, group) {
 		api('doduri_group_' + group + '_bg_focus', function (v) {
 			v.bind(function (val) {

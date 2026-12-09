@@ -28,6 +28,7 @@ require_once DODURI_THEME_DIR . '/inc/enqueue.php';
 require_once DODURI_THEME_DIR . '/inc/page-structure.php';
 require_once DODURI_THEME_DIR . '/inc/images.php';
 require_once DODURI_THEME_DIR . '/inc/home-texts.php';
+require_once DODURI_THEME_DIR . '/inc/hero-style.php';
 require_once DODURI_THEME_DIR . '/inc/customizer-controls.php';
 require_once DODURI_THEME_DIR . '/inc/menus.php';
 require_once DODURI_THEME_DIR . '/inc/acf-options.php';

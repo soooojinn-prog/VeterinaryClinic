@@ -117,8 +117,15 @@ function doduri_customizer_preview_assets() {
 		'doduri-customizer-preview',
 		'doduriPreview',
 		array(
-			'slots'  => DODURI_IMAGE_SLOTS,
-			'groups' => array_keys( doduri_page_groups() ),
+			'slots'     => DODURI_IMAGE_SLOTS,
+			'groups'    => array_keys( doduri_page_groups() ),
+			// 메인 문구 글꼴·색상: key => array( 종류, CSS 변수, 기본값 )
+			'heroStyle' => array_map(
+				function ( $f ) {
+					return array( $f[0], $f[1], $f[3] );
+				},
+				doduri_hero_style_fields()
+			),
 		)
 	);
 }

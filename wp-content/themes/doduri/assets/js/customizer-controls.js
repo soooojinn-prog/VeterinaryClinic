@@ -18,6 +18,26 @@
 		return { x: clamp(p[0]), y: clamp(p[1]) };
 	}
 
+	// 색상 선택기 팔레트 — 흰색 / 검정 / 사이트 대표 갈색 계열
+	if ($.wp && $.wp.wpColorPicker) {
+		$.wp.wpColorPicker.prototype.options.palettes = ['#ffffff', '#000000', '#13100e', '#7a5d38', '#9e7b4f', '#c5a67a', '#f5efe6'];
+	}
+
+	// 우리 슬라이더(range) 옆에 현재 값 % 표시
+	api.bind('ready', function () {
+		$('#sub-accordion-section-doduri_images, #sub-accordion-section-doduri_hero_style')
+			.find('input[type="range"]')
+			.each(function () {
+				var input = $(this);
+				var out = $('<span class="doduri-range-val"></span>').insertAfter(input);
+				var show = function () {
+					out.text(input.val() + '%');
+				};
+				input.on('input change', show);
+				show();
+			});
+	});
+
 	api.controlConstructor.doduri_focus = api.Control.extend({
 		ready: function () {
 			var control = this;
