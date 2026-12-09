@@ -474,6 +474,23 @@ body.page-home #header.scrolled .hamburger span { background: var(--dark); }
 }
 .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
+/* 태블릿·모바일: 메인 이미지를 "보이는 화면" 높이에 맞춤 — 주소창(svh)·하단 고정 바(56px)를 빼서
+   첫 화면에 슬라이드 점·스크롤 안내까지 모두 보이게 */
+@media (max-width: 900px) {
+  #hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+  }
+}
+@media (max-width: 640px) {
+  #hero {
+    height: calc(100vh - 56px);
+    height: calc(100svh - 56px);
+    min-height: 460px;
+  }
+}
+
 /* 메인 문구 위치(9칸) / 글자 정렬 — 사용자 정의하기 > 이미지. PC 에서만 적용, 태블릿·모바일은 가운데 고정 */
 @media (min-width: 901px) {
   .hero-slide .hero-content {
