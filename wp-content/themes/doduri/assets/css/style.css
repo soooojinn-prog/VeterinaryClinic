@@ -474,6 +474,34 @@ body.page-home #header.scrolled .hamburger span { background: var(--dark); }
 }
 .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
+/* 메인 문구 위치(9칸) / 글자 정렬 — 사용자 정의하기 > 이미지. PC 에서만 적용, 태블릿·모바일은 가운데 고정 */
+@media (min-width: 901px) {
+  .hero-slide .hero-content {
+    --hx: -50%;
+    --hy: -50%;
+    transform: translate(var(--hx), var(--hy));
+  }
+  /* 가로: 왼쪽 / 오른쪽 열 */
+  .hero-pos-tl .hero-content,
+  .hero-pos-ml .hero-content,
+  .hero-pos-bl .hero-content { left: 8%; right: auto; --hx: 0; width: 60%; }
+  .hero-pos-tr .hero-content,
+  .hero-pos-mr .hero-content,
+  .hero-pos-br .hero-content { left: auto; right: 8%; --hx: 0; width: 60%; }
+  /* 세로: 위 / 아래 줄 (위는 상단 메뉴, 아래는 슬라이드 점·스크롤 안내를 피함) */
+  .hero-pos-tl .hero-content,
+  .hero-pos-tc .hero-content,
+  .hero-pos-tr .hero-content { top: 20%; bottom: auto; --hy: 0; }
+  .hero-pos-bl .hero-content,
+  .hero-pos-bc .hero-content,
+  .hero-pos-br .hero-content { top: auto; bottom: 16%; --hy: 0; }
+
+  .hero-align-left .hero-content  { text-align: left; }
+  .hero-align-right .hero-content { text-align: right; }
+  .hero-align-left .hero-btns  { justify-content: flex-start; }
+  .hero-align-right .hero-btns { justify-content: flex-end; }
+}
+
 .hero-controls {
   position: absolute;
   bottom: 80px;

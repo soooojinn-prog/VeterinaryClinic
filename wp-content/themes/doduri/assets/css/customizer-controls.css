@@ -1,0 +1,108 @@
+/* 사용자 정의하기 — 사진 위치(초점) / 문구 위치(3×3) 컨트롤 */
+
+.doduri-focus-box {
+	position: relative;
+	margin-top: 6px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+	cursor: crosshair;
+	background: #f0f0f1;
+	line-height: 0;
+	user-select: none;
+	touch-action: none;
+}
+.doduri-focus-box img {
+	display: block;
+	width: 100%;
+	height: auto;
+	pointer-events: none;
+}
+.doduri-focus-dot {
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	margin: -11px 0 0 -11px;
+	border-radius: 50%;
+	background: rgba(176, 134, 81, 0.85);
+	border: 3px solid #fff;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
+	cursor: grab;
+	pointer-events: none;
+}
+.doduri-focus-empty {
+	display: none;
+	padding: 28px 12px;
+	line-height: 1.4;
+	text-align: center;
+	color: #787c82;
+}
+.doduri-focus-box.is-empty {
+	cursor: default;
+}
+.doduri-focus-box.is-empty img,
+.doduri-focus-box.is-empty .doduri-focus-dot {
+	display: none;
+}
+.doduri-focus-box.is-empty .doduri-focus-empty {
+	display: block;
+}
+.doduri-focus-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 6px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+/* 3×3 문구 위치 */
+.doduri-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 44px);
+	grid-template-rows: repeat(3, 30px);
+	gap: 4px;
+	margin-top: 6px;
+	padding: 6px;
+	width: max-content;
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+.doduri-grid-cell {
+	position: relative;
+	display: block;
+	border-radius: 3px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	cursor: pointer;
+}
+.doduri-grid-cell input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	margin: 0;
+	cursor: pointer;
+}
+.doduri-grid-cell::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	margin: -4px 0 0 -4px;
+	border-radius: 50%;
+	background: #c3c4c7;
+}
+.doduri-grid-cell:has(input:checked) {
+	background: #b08651;
+	border-color: #b08651;
+}
+.doduri-grid-cell:has(input:checked)::after {
+	background: #fff;
+}
+.doduri-grid-cell:has(input:focus-visible) {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}

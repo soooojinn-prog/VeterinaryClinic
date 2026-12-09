@@ -193,7 +193,8 @@ function doduri_render_sub_header( $active_slug, $extra_crumb = array() ) {
 		'doduri_sub_args',
 		array(
 			'bg'         => doduri_sub_header_bg( $active_slug ),
-			'bg_pos'     => doduri_sub_header_bg_pos( $active_slug ),
+			'bg_focus'   => doduri_sub_header_bg_focus( $active_slug ),
+			'group'      => $group,
 			'title'      => doduri_group_title( $group ),
 			'subtitle'   => doduri_page_subtitle( $active_slug ),
 			'crumbs'     => $crumbs,

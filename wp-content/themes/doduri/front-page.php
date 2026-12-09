@@ -23,9 +23,9 @@ $hero_desc        = doduri_text( 'home_hero_desc' );
 <section id="hero">
 	<div class="hero-slides">
 		<?php foreach ( $hero_slides as $idx => $slide ) : ?>
-			<div class="hero-slide<?php echo 0 === $idx ? ' active' : ''; ?>" data-index="<?php echo (int) $idx; ?>">
-				<div class="hero-bg" style="background-image: url('<?php echo esc_url( $slide['url'] ); ?>'); background-position: center <?php echo (int) $slide['pos']; ?>%"></div>
-				<div class="hero-overlay"></div>
+			<div class="hero-slide hero-pos-<?php echo esc_attr( $slide['text_pos'] ); ?> hero-align-<?php echo esc_attr( $slide['align'] ); ?><?php echo 0 === $idx ? ' active' : ''; ?>" data-index="<?php echo (int) $idx; ?>" data-slot="<?php echo (int) $slide['slot']; ?>">
+				<div class="hero-bg" style="background-image: url('<?php echo esc_url( $slide['url'] ); ?>'); background-position: <?php echo esc_attr( $slide['focus'] ); ?>"></div>
+				<div class="hero-overlay"<?php echo $slide['dim'] ? ' style="background-color: rgba(0,0,0,' . esc_attr( $slide['dim'] / 100 ) . ')"' : ''; ?>></div>
 				<div class="hero-content">
 					<p class="hero-tag"><?php echo esc_html( $hero_tag ); ?></p>
 					<h1>
